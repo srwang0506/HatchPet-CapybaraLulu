@@ -6,14 +6,14 @@ const stage = $("stage");
 const gaze = "look-directions";
 const idle = "idle";
 const jump = "transformation";
-$("logo").src = images[clips.idle.frames[28]];
+$("logo").src = images[clips.idle.frames[18]];
 const motions = {
-  idle: ["Idle", "日常待机", "A little hello", "一只爪子的招呼",
-    "A blink, a tilt and a little wave while the desktop is quiet.", "安静下来的时候，噜噜会眨眨眼、歪歪头，抬起一只爪子。", 28],
+  idle: ["Idle", "日常待机", "A moment with Lulu", "噜噜的闲暇时光",
+    "Two little waves, a sleepy stretch and a hop into Lumei’s pink dress.", "挥挥爪，揉揉眼，伸个懒腰。再轻轻一跳，换上噜妹的小粉裙。", 18],
   waving: ["Hello", "唤醒", "Good morning!", "睡醒啦",
     "A quick smile and a wave when Lulu wakes up.", "刚醒来的招呼比待机时的挥手要快一些。", 2],
   transformation: ["Lumei", "变身噜妹", "A change midair", "跳起来，变噜妹",
-    "On hover, Lulu hops into a pink dress and lands in shorts.", "鼠标悬停时，噜噜跳起来换上粉裙子，落地又穿回橘色短裤。", 2],
+    "On hover, Lulu hops into a pink dress and lands in shorts.", "鼠标悬停时，噜噜跳起来换上粉裙子，落地又穿回橘色短裤。", 1],
   running: ["Laptop", "玩电脑", "Back to work", "一起开工",
     "When Codex is working, Lulu opens a tiny laptop.", "Codex 开始执行任务，噜噜也抱起自己的小电脑。", 1],
   waiting: ["Waiting", "等回答", "Over to you", "等你点头",
@@ -110,9 +110,10 @@ function translate() {
 
 function bookmarks() {
   const points = name === idle ? [
-    [13, "Blink", "眨眼"], [24, "Lift", "抬爪"], [28, "Wave", "挥手"], [40, "Lower", "收爪"],
+    [3, "Blink", "眨眼"], [12, "Lift", "抬爪"], [18, "Wave", "挥手"], [31, "Lower", "收爪"],
+    [38, "Yawn", "哈欠"], [41, "Rub eyes", "揉眼"], [53, "Stretch", "伸懒腰"], [93, "Lumei", "噜妹"],
   ] : name === jump ? [
-    [0, "Ready", "准备"], [1, "Lift off", "起跳"], [2, "Lumei", "噜妹"], [3, "Land", "落地"],
+    [0, "Ready", "准备"], [1, "Lumei", "噜妹"], [2, "Return", "变回"], [3, "Land", "落地"],
   ] : name === gaze ? [0, 4, 8, 12].map(i => [i, i * 22.5 + "°", i * 22.5 + "°"]) :
     [0, 1, 2, 3].map(i => [i, "Frame " + (i + 1), "第 " + (i + 1) + " 帧"]);
   $("marks").replaceChildren(...points.map(point => {

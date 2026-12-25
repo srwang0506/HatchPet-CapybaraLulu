@@ -8,7 +8,7 @@ Thanks for helping Lulu feel more alive. Please keep changes focused, reviewable
 - Exactly two arms and two legs.
 - Preserve the yellow plush body, orange muzzle, orange fruit, green leaf, glossy dark eyes, and round proportions.
 - In the Codex compatibility pack, directional run cycles must use 20 distinct poses, alternate contacts, and remain visually mirrored without reversing frame order.
-- Expressive idle uses the viewer-right paw; the viewer-left paw remains lowered throughout.
+- During each idle wave the viewer-right paw moves and the viewer-left paw stays down. The stretch is a separate two-paw gesture.
 - Every gesture returns to neutral without a scale, baseline, torso, or fixed-limb jump.
 
 ## Before opening a pull request
@@ -25,7 +25,9 @@ Pull requests should explain the user-visible reason for the change, the affecte
 
 ## ChatGPT desktop gallery
 
-The installer defaults to `chatgpt/`. Preserve the four identical idle columns at each WebP timestamp. Keep all 60 frames, including holds, and keep non-idle rows static across WebP time. The desktop player advances those rows by column. Each run heading uses four cells, and the two gaze rows use eight cells each.
+The installer defaults to `chatgpt/`. Preserve the four identical idle columns at each WebP timestamp. Keep all 100 frames (44 poses over 10.43 s), including holds, and keep non-idle rows static across WebP time. The desktop player advances those rows by column. Each run heading uses four cells, and the two gaze rows use eight cells each.
+
+The idle costume change uses frames 87–100 (one-based), including the return. The four-cell hover reaction is independent and lands on the first idle pose. If the sequence changes, update the bookmarks in `preview/room.js` and both README walkthroughs.
 
 Run `python3 scripts/build_gallery.py` and commit the matching `assets/chatgpt/` files. The manifest includes the source checksum. Both README files should point to these previews and the corresponding localized statistics, not the compatibility galleries.
 

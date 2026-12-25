@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
-from PIL import Image, ImageSequence
+from PIL import Image, ImageOps, ImageSequence
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "chatgpt"
@@ -23,7 +23,7 @@ def cell(sheet, row, col):
 class ChatGPTPackTests(unittest.TestCase):
     def test_desktop_atlas_and_clock(self):
         with Image.open(PACK / "spritesheet.webp") as sheet:
-            self.assertEqual((sheet.format, sheet.size, sheet.n_frames), ("WEBP", (1536, 3536), 60))
+            self.assertEqual((sheet.format, sheet.size, sheet.n_frames), ("WEBP", (1536, 3536), 100))
             self.assertEqual(sheet.info["loop"], 0)
             for row in range(17):
                 count = 8 if row in (9, 10) else 4
@@ -40,7 +40,16 @@ class ChatGPTPackTests(unittest.TestCase):
                     self.assertEqual(cell(frame, 0, col).tobytes(), pose)
                 seen.add(pose)
                 elapsed += frame.info["duration"]
-            self.assertEqual((elapsed, len(seen)), (4800, 14))
+            self.assertEqual((elapsed, len(seen)), (10430, 44))
+
+    def test_desktop_stride_and_landing(self):
+        with Image.open(PACK / "spritesheet.webp") as sheet:
+            for right, left in ((1, 2), (13, 14), (15, 16)):
+                for col in range(4):
+                    expected = ImageOps.mirror(cell(sheet, right, col))
+                    self.assertEqual(expected.tobytes(), cell(sheet, left, col).tobytes())
+            # The hover hop ends on the neutral first pose of the idle loop.
+            self.assertEqual(cell(sheet, 4, 3).tobytes(), cell(sheet, 0, 0).tobytes())
 
     def test_desktop_gallery_matches_pack(self):
         gallery = ROOT / "assets/chatgpt"
@@ -49,12 +58,12 @@ class ChatGPTPackTests(unittest.TestCase):
         self.assertEqual(manifest["sha256"], hashlib.sha256((PACK / "spritesheet.webp").read_bytes()).hexdigest())
         animations = manifest["animations"]
         self.assertEqual(len(animations), 16)
-        self.assertEqual(sum(len(a["frames"]) for a in animations.values()), 132)
-        self.assertEqual(len(list(gallery.glob("frames/*/*.png"))), 132)
+        self.assertEqual(sum(len(a["frames"]) for a in animations.values()), 172)
+        self.assertEqual(len(list(gallery.glob("frames/*/*.png"))), 172)
         with Image.open(PACK / "spritesheet.webp") as sheet:
             for name, clip in animations.items():
                 with self.subTest(clip=name), Image.open(ROOT / clip["gif"]) as preview:
-                    count = {"idle": 60, "look-directions": 16}.get(name, 4)
+                    count = {"idle": 100, "look-directions": 16}.get(name, 4)
                     self.assertEqual(preview.n_frames, count)
                     self.assertEqual(preview.size, (192, 208))
                     self.assertEqual(preview.info["loop"], 0)
@@ -94,7 +103,9 @@ class ChatGPTPackTests(unittest.TestCase):
                 stats = f"assets/readme-stats{lang}{size}.svg"
                 self.assertIn(stats, readme)
                 values = re.findall(r">(\d+)</text>", (ROOT / stats).read_text(encoding="utf-8"))
-                self.assertEqual(values, ["60", "9", "8", "16"])
+                self.assertEqual(values, ["100", "9", "8", "16"])
+            self.assertIn("10.43", readme)
+            self.assertIn("172", readme)
 
     def test_gallery_downloads(self):
         assets = ROOT / "assets"

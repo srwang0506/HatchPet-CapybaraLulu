@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="116" viewBox="0 0 460 116" role="img" aria-labelledby="title">
-  <title id="title">试玩噜噜 — 放映室 · 2.6 MB</title>
+  <title id="title">试玩噜噜 — 放映室 · 3.4 MB</title>
   <rect width="460" height="116" rx="26" fill="#ab430e"/>
   <g fill="#fffaf2" font-family="Avenir Next, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif">
     <circle cx="64" cy="58" r="36" opacity="0.13"/>
     <path d="M55 40v36l26-18Z"/>
     <text x="122" y="51" font-size="34" font-weight="700">试玩噜噜</text>
-    <text x="122" y="87" font-size="25" font-weight="500">放映室 · 2.6 MB</text>
+    <text x="122" y="87" font-size="25" font-weight="500">放映室 · 3.4 MB</text>
     <path d="M403 70 429 44m-23 0h23v23" fill="none" stroke="#fffaf2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
 </svg>

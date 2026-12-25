@@ -358,7 +358,10 @@ def build_desktop_sheets(folder: Path, poses: dict, idle_ms: list[int]) -> None:
         thumb = frame.resize((w, round(w * CELL_HEIGHT / CELL_WIDTH)), Image.Resampling.LANCZOS)
         sheet.paste(thumb, (x - w // 2, y), thumb.getchannel("A"))
 
-    sheet, draw = page(1, "A little hello", "60 frames    /    14 poses    /    4.80 s", 1690)
+    count = len(poses["idle"])
+    distinct = len({frame.tobytes() for frame in poses["idle"]})
+    caption = f"{count} frames    /    {distinct} poses    /    {sum(idle_ms) / 1000:.2f} s"
+    sheet, draw = page(1, "A moment with Lulu", caption, 238 + 242 * ((count + 9) // 10))
     elapsed = 0
     for i, (pose, delay) in enumerate(zip(poses["idle"], idle_ms, strict=True)):
         row, col = divmod(i, 10)

@@ -13,15 +13,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip"><img src="assets/try.zh-CN.svg" alt="下载离线噜噜放映室 · 2.6 MB" width="47%"></a>
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip"><img src="assets/try.zh-CN.svg" alt="下载离线噜噜放映室 · 3.4 MB" width="47%"></a>
   &nbsp;
-  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/ChatGPT-Lulu.zip"><img src="assets/install.zh-CN.svg" alt="下载 ChatGPT 原生本机包 · 2.8 MB" width="47%"></a>
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/ChatGPT-Lulu.zip"><img src="assets/install.zh-CN.svg" alt="下载 ChatGPT 原生本机包 · 4.6 MB" width="47%"></a>
 </p>
 
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/readme-stats.zh-CN.compact.svg">
-    <img src="assets/readme-stats.zh-CN.svg" alt="60 个待机时间帧、9 个原生状态、8 个跑动方向、16 个注视方向" width="100%">
+    <img src="assets/readme-stats.zh-CN.svg" alt="100 个待机时间帧、9 个原生状态、8 个跑动方向、16 个注视方向" width="100%">
   </picture>
 </p>
 
@@ -35,7 +35,7 @@
 
 | 你做什么 | 噜噜的反应 |
 | :--- | :--- |
-| 放着不动，或刚刚唤醒 | 待机时会慢慢挥一只爪子，刚睡醒还有单独的招呼。 |
+| 放着不动，或刚刚唤醒 | 待机时会单爪挥两次手，打哈欠、伸懒腰，还会跳起来变成噜妹。刚睡醒另有一声招呼。 |
 | 鼠标悬停、拖动 | 悬停时跳起来换上噜妹的粉裙子，落地换回橘色短裤。拖动时朝着移动的方向跑。 |
 | 在附近移动鼠标 | 目光跟着指针在 16 个方向之间切换，回到中间就放松下来。 |
 | 让 Codex 开始工作 | 抱起电脑、等你确认、提醒查看结果，遇到问题还会捂住脸。 |
@@ -50,15 +50,15 @@
   <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip">
     <picture>
       <source media="(max-width: 600px)" srcset="assets/room.zh-CN.compact.png">
-      <img src="assets/room.zh-CN.png" alt="放映室截图：暂停在第 3 帧，看噜妹换上粉裙子。点击下载离线放映室。" width="100%">
+      <img src="assets/room.zh-CN.png" alt="放映室截图：暂停在悬停动作第 2 帧，看噜妹换上粉裙子。点击下载离线放映室。" width="100%">
     </picture>
   </a>
 </p>
 
 **三个值得试的小细节**
 
-1. **慢慢挥手。** 选「日常待机」→「抬爪」，再用 ¼ 倍速播放。第 29 帧可以看到噜噜张开嘴，另一只爪子还垂在身边。
-2. **定格噜妹。** 轻点画面切到变身，选「噜妹」停在第 3 帧。切到棋盘格看透明边缘，点 **PNG** 就能保存这张原图。
+1. **慢慢挥手。** 选「日常待机」→「抬爪」，再用 ¼ 倍速播放。点「挥手」停在第 19 帧，能看到噜噜张嘴笑，另一只爪子还垂在身边。
+2. **定格噜妹。** 选「日常待机」→「噜妹」，停在跳到最高处的第 94 帧。轻点画面，再点进度条下方的「噜妹」，就能对照悬停变身的第 2 帧。点 **PNG** 可保存透明原图。
 3. **跟你跑。** 在画面里拖动试试八个跑向；选择方向盘中间的 ◎，再移动指针或轻点不同位置，看噜噜怎么转头。
 
 放映室只预览动作，不读取 ChatGPT 的任务。桌宠的实际触发方式见[动作图鉴](#motions)。
@@ -69,24 +69,24 @@
 
 这里的 GIF 会循环播放，方便仔细看动作。桌面上什么时候触发、停留多久，由客户端决定。点击任意动图就能查看对应的透明 PNG 原帧。
 
-### 🍊 待机时的单手挥爪
+### 🍊 噜噜的闲暇时光
 
 <p>
-  <a href="assets/chatgpt/frames/idle/"><img src="assets/chatgpt/idle.gif" alt="噜噜待机时眨眼、歪头、张嘴，举起一只爪子轻轻挥手" width="144" align="left"></a>
-  <strong>它先眨了眨眼</strong><br>
-  <sub><code>idle</code> · 60 帧 · 4.80&nbsp;秒</sub><br><br>
-  接着张嘴笑一下，把一只爪子慢慢举起来，挥两下，轻轻放回身侧。另一只爪子始终垂着。整段用了 14 个不同姿势，算上自然停顿，一共 60 帧。
+  <a href="assets/chatgpt/frames/idle/"><img src="assets/chatgpt/idle.gif" alt="噜噜挥爪、打哈欠、揉眼睛、伸懒腰，跳起来换上粉裙子" width="144" align="left"></a>
+  <strong>两次挥手，还有一个小惊喜</strong><br>
+  <sub><code>idle</code> · 100 帧 · 10.43&nbsp;秒</sub><br><br>
+  噜噜眨眨眼，歪头笑着挥一只爪子。接着捂嘴打个哈欠，揉揉眼，伸个懒腰，再短短地挥一次手。整轮有 44 个不同姿势。最后 14 帧里，噜噜跳起来换上噜妹的粉裙子，落地时又穿回了橘色短裤。
 </p>
 <br clear="left">
 
 ### 🎀 招呼、变身与任务反应
 
-下面每个动作都有四格。`running` 指任务正在执行，也就是噜噜抱着电脑的时候。拖动时的跑步在下一组。
+下面每个动作都有四格。悬停变身比待机里的变身短，是独立触发的动作。`running` 指任务正在执行，也就是噜噜抱着电脑的时候。拖动时的跑步在下一组。
 
 <table align="center">
   <tr>
     <td align="center" valign="top" width="280">
-      <a href="assets/chatgpt/frames/waving/"><img src="assets/chatgpt/waving.gif" alt="噜噜挥爪眯眼笑" width="132"></a><br>
+      <a href="assets/chatgpt/frames/waving/"><img src="assets/chatgpt/waving.gif" alt="噜噜举起一只爪子打招呼，再轻轻放下" width="132"></a><br>
       <strong>刚睡醒</strong><br>
       唤醒桌宠<br>
       <sub><code>waving</code><br>0.70&nbsp;秒</sub>
@@ -181,12 +181,12 @@
 
 ## 🖼️ 逐帧图册
 
-从默认安装的 [ChatGPT 本机图集](chatgpt/spritesheet.webp) 直接导出，保留待机中的重复停顿。展开下方白底图册，或查看 [132 张透明 PNG](assets/chatgpt/frames/) 和 [逐帧时长表](assets/chatgpt/manifest.json)。
+从默认安装的 [ChatGPT 本机图集](chatgpt/spritesheet.webp) 直接导出，保留待机中的重复停顿。展开下方白底图册，或查看 [172 张透明 PNG](assets/chatgpt/frames/) 和 [逐帧时长表](assets/chatgpt/manifest.json)。
 
 <details>
-<summary><strong>01　日常待机 · 4.80 秒里的 60 帧</strong></summary>
+<summary><strong>01　日常待机 · 10.43 秒里的 100 帧</strong></summary>
 
-<img src="assets/chatgpt/idle-frames.png" alt="日常待机 · 4.80 秒里的 60 帧" width="100%">
+<img src="assets/chatgpt/idle-frames.png" alt="日常待机 · 10.43 秒里的 100 帧" width="100%">
 
 </details>
 

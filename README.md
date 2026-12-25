@@ -13,15 +13,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip"><img src="assets/try.svg" alt="Try Lulu offline · 2.6 MB" width="47%"></a>
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip"><img src="assets/try.svg" alt="Try Lulu offline · 3.4 MB" width="47%"></a>
   &nbsp;
-  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/ChatGPT-Lulu.zip"><img src="assets/install.svg" alt="Download the ChatGPT pet · 2.8 MB" width="47%"></a>
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/ChatGPT-Lulu.zip"><img src="assets/install.svg" alt="Download the ChatGPT pet · 4.6 MB" width="47%"></a>
 </p>
 
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/readme-stats.compact.svg">
-    <img src="assets/readme-stats.svg" alt="60 idle frames, 9 native states, 8 run directions and 16 gaze directions" width="100%">
+    <img src="assets/readme-stats.svg" alt="100 idle frames, 9 native states, 8 run directions and 16 gaze directions" width="100%">
   </picture>
 </p>
 
@@ -35,7 +35,7 @@ Lulu has a tangerine on her head and a laptop just her size. Leave her alone for
 
 | What you do | What Lulu does |
 | :--- | :--- |
-| Leave her be or wake her up | A slow wave during idle, a separate greeting on wake. |
+| Leave her be or wake her up | Two one-paw waves, a yawn, a stretch and a little costume change. Waking her gets a separate greeting. |
 | Hover, then drag | She hops into Lumei’s pink dress, lands in orange shorts, then runs in the direction you drag. |
 | Move the pointer nearby | Her gaze follows you in 16 directions, then relaxes back to center. |
 | Start a Codex task | Watch for the laptop, a request for input, a result to review or an “oops” face. |
@@ -50,15 +50,15 @@ Curious how that little wave starts? [Download the motion room](https://github.c
   <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip">
     <picture>
       <source media="(max-width: 600px)" srcset="assets/room.en.compact.png">
-      <img src="assets/room.en.png" alt="The offline viewer paused on frame 29 of the wave. Select to download." width="100%">
+      <img src="assets/room.en.png" alt="The offline viewer paused on idle frame 19, mid-wave. Select to download." width="100%">
     </picture>
   </a>
 </p>
 
 **Three details to try**
 
-1. **Catch the wave.** Choose **Idle → Lift** and play at ¼ speed. On frame 29 Lulu smiles, with the other paw still resting at her side.
-2. **Freeze the costume change.** Tap the scene, then choose **Lumei** to pause on frame 3. Switch to the checkerboard to inspect the edges. **PNG** saves the original transparent frame.
+1. **Catch the wave.** Choose **Idle → Lift** and play at ¼ speed. **Wave** pauses on frame 19, with the other paw still resting at Lulu’s side.
+2. **Freeze the costume change.** Choose **Idle → Lumei** for frame 94, at the top of the hop. Tap the scene and select **Lumei** below the slider to see frame 2 of the shorter hover reaction. **PNG** saves the original transparent frame.
 3. **Lead the way.** Drag across the scene to try eight runs. Select ◎ at the center of the compass, then point or tap around Lulu to guide her gaze.
 
 The viewer is a preview, not a connection to your ChatGPT tasks. See the [motion library](#motions) for desktop triggers.
@@ -69,19 +69,19 @@ The viewer is a preview, not a connection to your ChatGPT tasks. See the [motion
 
 Each GIF loops for comparison. The desktop app decides when a state starts and ends. Select a preview to open its transparent PNG frames.
 
-### 🍊 The idle wave
+### 🍊 A moment with Lulu
 
 <p>
-  <a href="assets/chatgpt/frames/idle/"><img src="assets/chatgpt/idle.gif" alt="Lulu blinks, tilts her head, opens her mouth and waves with one paw" width="144" align="left"></a>
-  <strong>Just saying hi</strong><br>
-  <sub><code>idle</code> · 60 frames · 4.80&nbsp;s</sub><br><br>
-  A blink, a small smile, then one paw rises, waves and settles at her side. The other stays down. Fourteen distinct poses and a few deliberate pauses give the gesture its rhythm.
+  <a href="assets/chatgpt/frames/idle/"><img src="assets/chatgpt/idle.gif" alt="Lulu waves, yawns, rubs an eye, stretches and hops into a pink dress" width="144" align="left"></a>
+  <strong>Two waves and a little surprise</strong><br>
+  <sub><code>idle</code> · 100 frames · 10.43&nbsp;s</sub><br><br>
+  Lulu blinks, tilts her head and waves with one paw. She stifles a yawn, rubs an eye, stretches and gives a shorter wave. The loop has 44 distinct poses. In the last 14 frames she hops into Lumei’s pink dress and lands back in orange shorts.
 </p>
 <br clear="left">
 
 ### 🎀 Greetings &amp; task reactions
 
-These six sequences use four poses each. The laptop belongs to `running`; the directional runs below are for dragging.
+These six sequences use four poses each. The hover hop is separate from the longer costume change in idle. The laptop belongs to `running`; the directional runs below are for dragging.
 
 <table align="center">
   <tr>
@@ -181,12 +181,12 @@ In the center, the **16 gaze angles** sweep clockwise from above in 22.5° steps
 
 ## 🖼️ Every animation frame
 
-All four sheets come from the [installed ChatGPT atlas](chatgpt/spritesheet.webp), including the holds in idle. Expand a white contact sheet, or browse the [132 transparent PNGs](assets/chatgpt/frames/) and [frame timings](assets/chatgpt/manifest.json).
+All four sheets come from the [installed ChatGPT atlas](chatgpt/spritesheet.webp), including the holds in idle. Expand a white contact sheet, or browse the [172 transparent PNGs](assets/chatgpt/frames/) and [frame timings](assets/chatgpt/manifest.json).
 
 <details>
-<summary><strong>01　Idle · 60 frames in 4.80 seconds</strong></summary>
+<summary><strong>01　Idle · 100 frames in 10.43 seconds</strong></summary>
 
-<img src="assets/chatgpt/idle-frames.png" alt="Idle · 60 frames in 4.80 seconds" width="100%">
+<img src="assets/chatgpt/idle-frames.png" alt="Idle · 100 frames in 10.43 seconds" width="100%">
 
 </details>
 
