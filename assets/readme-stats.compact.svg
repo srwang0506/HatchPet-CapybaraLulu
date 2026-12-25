@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592" height="400" viewBox="0 0 592 400" role="img" aria-labelledby="title desc">
+  <title id="title">Capybara Lulu · ChatGPT desktop</title>
+  <desc id="desc">60 idle frames, 9 native states, 8 run directions and 16 gaze directions.</desc>
+  <g font-family="Avenir Next, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#492b19">
+    <g transform="translate(0 4)">
+      <rect width="288" height="188" rx="26" fill="#fff1e1"/>
+      <g transform="translate(208 24)" fill="none" stroke="#b84f13" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="28" cy="28" r="22"/>
+        <path d="M28 15v14l10 6M21 3h14"/>
+      </g>
+      <text x="24" y="81" font-size="72" font-weight="800" fill="#b84f13">60</text>
+      <text x="26" y="126" font-size="27" font-weight="700">Idle frames</text>
+      <text x="26" y="161" font-size="21" fill="#71523f">14 poses · 4.8 s</text>
+    </g>
+    <g transform="translate(304 4)">
+      <rect width="288" height="188" rx="26" fill="#f1f5e6"/>
+      <g transform="translate(208 24)" fill="none" stroke="#597630" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M9 29V15Q9 7 17 7H43Q51 7 51 15V29Q51 37 43 37H31L20 46V37H17Q9 37 9 29Z"/>
+        <path d="M21 23c3 8 15 8 18 0"/>
+      </g>
+      <text x="24" y="81" font-size="72" font-weight="800" fill="#597630">9</text>
+      <text x="26" y="126" font-size="27" font-weight="700">Native states</text>
+      <text x="26" y="161" font-size="21" fill="#71523f">Idle, tasks &amp; play</text>
+    </g>
+    <g transform="translate(0 208)">
+      <rect width="288" height="188" rx="26" fill="#fff6da"/>
+      <g transform="translate(208 24)" fill="none" stroke="#9c6113" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="28" cy="28" r="23"/>
+        <path d="m40 15-7 18-18 7 7-18Zm-18 7 11 11"/>
+      </g>
+      <text x="24" y="81" font-size="72" font-weight="800" fill="#9c6113">8</text>
+      <text x="26" y="126" font-size="27" font-weight="700">Run directions</text>
+      <text x="26" y="161" font-size="21" fill="#71523f">4 frames each</text>
+    </g>
+    <g transform="translate(304 208)">
+      <rect width="288" height="188" rx="26" fill="#ffefeb"/>
+      <g transform="translate(208 24)" fill="none" stroke="#b45149" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 28Q28-6 53 28Q28 62 3 28Z"/>
+        <circle cx="28" cy="28" r="8"/>
+      </g>
+      <text x="24" y="81" font-size="72" font-weight="800" fill="#b45149">16</text>
+      <text x="26" y="126" font-size="27" font-weight="700">Gaze directions</text>
+      <text x="26" y="161" font-size="21" fill="#71523f">Every 22.5°</text>
+    </g>
+  </g>
+</svg>

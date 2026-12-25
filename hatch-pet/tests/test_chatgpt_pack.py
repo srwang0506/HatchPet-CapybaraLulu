@@ -1,6 +1,8 @@
 """Checks for the local ChatGPT pack, separate from the Codex atlas contract."""
+import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -38,6 +40,60 @@ class ChatGPTPackTests(unittest.TestCase):
                 elapsed += frame.info["duration"]
             self.assertEqual((elapsed, len(seen)), (4800, 14))
 
+    def test_desktop_gallery_matches_pack(self):
+        gallery = ROOT / "assets/chatgpt"
+        manifest = json.loads((gallery / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(ROOT / manifest["source"], PACK / "spritesheet.webp")
+        self.assertEqual(manifest["sha256"], hashlib.sha256((PACK / "spritesheet.webp").read_bytes()).hexdigest())
+        animations = manifest["animations"]
+        self.assertEqual(len(animations), 16)
+        self.assertEqual(sum(len(a["frames"]) for a in animations.values()), 132)
+        self.assertEqual(len(list(gallery.glob("frames/*/*.png"))), 132)
+        with Image.open(PACK / "spritesheet.webp") as sheet:
+            for name, clip in animations.items():
+                with self.subTest(clip=name), Image.open(ROOT / clip["gif"]) as preview:
+                    count = {"idle": 60, "look-directions": 16}.get(name, 4)
+                    self.assertEqual(preview.n_frames, count)
+                    self.assertEqual(preview.size, (192, 208))
+                    self.assertEqual(preview.info["loop"], 0)
+                    self.assertEqual(len(clip["frames"]), count)
+                    self.assertEqual(len(clip["preview_ms"]), count)
+                    actual = expected = 0
+                    for i, frame in enumerate(ImageSequence.Iterator(preview)):
+                        actual += frame.info["duration"]
+                        expected += clip["preview_ms"][i]
+                        self.assertLessEqual(abs(actual - expected), 5)
+                        row = clip["atlas_rows"][i // 8 if name == "look-directions" else 0]
+                        if name == "idle":
+                            sheet.seek(i)
+                        original = cell(sheet, row, 0 if name == "idle" else i % 8)
+                        if name == "idle":
+                            self.assertEqual(clip["preview_ms"][i], sheet.info["duration"])
+                        with Image.open(ROOT / clip["frames"][i]) as png:
+                            self.assertEqual(png.convert("RGBA").tobytes(), original.tobytes())
+                        # Disposal must clear the previous silhouette, including on holds.
+                        alpha = original.getchannel("A").point(lambda v: 255 if v > 64 else 0)
+                        self.assertEqual(frame.convert("RGBA").getchannel("A").tobytes(), alpha.tobytes())
+                    self.assertEqual(actual, expected)
+                    sheet.seek(0)
+
+    def test_both_readmes_use_the_native_gallery(self):
+        gallery = ROOT / "assets/chatgpt"
+        gifs = sorted(p.relative_to(ROOT).as_posix() for p in gallery.glob("*.gif"))
+        self.assertEqual(len(gifs), 16)
+        for lang in ("", ".zh-CN"):
+            readme = (ROOT / f"README{lang}.md").read_text(encoding="utf-8")
+            self.assertEqual(sorted(re.findall(r'src="([^"]+\.gif)"', readme)), gifs)
+            for image in re.findall(r'src="([^"]+)"', readme):
+                self.assertTrue((ROOT / image).is_file(), image)
+            for sheet in ("idle-frames", "actions", "runs", "gaze"):
+                self.assertIn(f"assets/chatgpt/{sheet}.png", readme)
+            for size in ("", ".compact"):
+                stats = f"assets/readme-stats{lang}{size}.svg"
+                self.assertIn(stats, readme)
+                values = re.findall(r">(\d+)</text>", (ROOT / stats).read_text(encoding="utf-8"))
+                self.assertEqual(values, ["60", "9", "8", "16"])
+
     def test_switch_and_backup(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
@@ -47,8 +103,9 @@ class ChatGPTPackTests(unittest.TestCase):
             initial = '[desktop]\nselected-avatar-id = "other"\n[extra]\nvalue = 1\n'
             config.write_text(initial, encoding="utf-8")
             for source, version, args in [
-                (PACK, 3, ["--chatgpt", "--no-select"]),
-                (ROOT / "pet", 2, []),
+                (PACK, 3, ["--no-select"]),
+                (ROOT / "pet", 2, ["--codex"]),
+                (PACK, 3, []),
                 (PACK, 3, ["--chatgpt"]),
             ]:
                 subprocess.run(command + args, check=True, capture_output=True)
@@ -61,4 +118,7 @@ class ChatGPTPackTests(unittest.TestCase):
                 self.assertEqual(config.read_text(encoding="utf-8"), expected)
             backups = sorted((home / "backups/capybara-lulu").glob("*/pet.json"))
             self.assertEqual([json.loads(p.read_text(encoding="utf-8"))["spriteVersionNumber"]
-                              for p in backups], [3, 2])
+                              for p in backups], [3, 2, 3])
+            conflict = subprocess.run(command + ["--chatgpt", "--codex"], capture_output=True)
+            self.assertEqual(conflict.returncode, 2)
+            self.assertEqual(sorted((home / "backups/capybara-lulu").glob("*/pet.json")), backups)

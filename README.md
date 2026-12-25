@@ -1,399 +1,280 @@
 <p align="center">
-  <img src="assets/teaser.png" alt="Capybara Lulu — a lively desktop pet" width="100%">
+  <img src="assets/teaser.png" alt="Capybara Lulu waving beneath her little tangerine" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/readme-title.svg" alt="HatchPet: Capybara Lulu — A warm, expressive Capybara Lulu desktop companion for Codex." width="92%">
+  <img src="assets/readme-title.svg" alt="HatchPet: Capybara Lulu — A warm, expressive capybara companion for the ChatGPT desktop app." width="96%">
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+  ·
+  <a href="#install">Install</a> · <a href="#motions">Motions</a> · <a href="#frames">Frames</a>
 </p>
 
 <p align="center">
-  <img src="assets/readme-stats.svg" alt="20 synchronized image-time phases, 15 named visual motions, 9 native states, and 16 look directions" width="100%">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/readme-stats.compact.svg">
+    <img src="assets/readme-stats.svg" alt="60 idle frames, 9 native states, 8 run directions and 16 gaze directions" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <img src="assets/lulu-in-motion.png" alt="Lulu in Motion — Capybara Lulu running, jumping, waving, working, waiting, and reviewing" width="100%">
+  <img src="assets/lulu-in-motion.png" alt="Lulu in Motion — waving, jumping, running, working and thinking" width="100%">
 </p>
 
 ## 🧡 Meet Lulu
 
-Capybara Lulu is a custom pet pack for the ChatGPT desktop app's Codex experience. Lulu breathes, blinks, opens her mouth, and waves with one paw while idle; runs when dragged; follows the pointer; and reacts when Codex is working, waiting for input, ready for review, or blocked.
+Lulu has a tangerine on her head and a laptop just her size. Leave her alone for a moment and she’ll blink, tilt her head and give you a little one-paw wave. When Codex gets to work, so does she.
 
 > [!TIP]
-> **ChatGPT desktop:** Run `python3 scripts/install.py --chatgpt` from the project root, then fully quit and reopen ChatGPT. For the original 11-row Codex pack, run `python3 scripts/install.py` instead.
+> **ChatGPT desktop** · From the project folder, run `python3 scripts/install.py`, then fully quit and reopen ChatGPT. If needed, choose **水豚噜噜** in **Settings → Pets**. [Installation options](#install)
 
-### 🍊 ChatGPT · Local desktop pack
-
-<p align="center">
-  <img src="assets/chatgpt/idle.gif" alt="Lulu blinks, tilts her head and waves with one paw" width="136">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/chatgpt/transformation.gif" alt="Lulu jumps into a pink dress and returns to orange shorts" width="136">
-</p>
-
-The [local pack](chatgpt/) uses the native 17-row format. The 4.8-second idle loop has **60 timed frames and 14 distinct poses**. One paw moves through eight positions, then settles back at Lulu’s side. The four-frame costume change, eight running directions and 16 gaze directions stay independent of that loop.
-
-Use the local files together. In our upload test, the account service returned a single PNG and lost the WebP animation. No standalone player or client patch is needed. Both packages share an ID; installing one backs up and replaces the other. If your client cannot load 17 rows, rerun the original command below.
-
-### 🌿 Codex · Original motion library
-
-The shipped `pet/spritesheet.webp` is an animated 8 × 11 atlas with 20 synchronized image-time phases per native state. The shared clock remains 1.60 seconds, while each directional run fits two complete 0.80-second gait cycles into that timeline so Lulu travels briskly without speeding up idle, waving, or computer work. Fifteen named visual motions are distributed across the nine real Codex triggers; the static atlas remains available for QA, editing, and reduced-motion fallback.
-
-| Lulu's behavior | What ships |
+| What you do | What Lulu does |
 | :--- | :--- |
-| 🌿 **Expressive idle** | 20 image-time phases: rest, breath, blink, mouth open/close, a single-paw wave, and a soft neutral return. |
-| 💻 **Task awareness** | Dedicated working, waiting, ready-for-review, and blocked reactions. Working alone contains four connected micro-cycles: typing, blink, read-screen, and alternate typing. |
-| 🐾 **Physical interaction** | A pointer-hover jump plus two brisk 0.80-second run cycles while Lulu is dragged left or right. |
-| 👀 **Directional gaze** | 16 clockwise look poses at exact 22.5° intervals, with a neutral dead zone that returns to idle. |
-| 🎞️ **Reproducible source** | 180 transparent runtime-phase PNGs, 87 native/look source PNGs, 10 GIF previews, deterministic builders, validators, and the full `hatch-pet` workflow. |
+| Leave her be or wake her up | A slow wave during idle, a separate greeting on wake. |
+| Hover, then drag | She hops into Lumei’s pink dress, lands in orange shorts, then runs in the direction you drag. |
+| Move the pointer nearby | Her gaze follows you in 16 directions, then relaxes back to center. |
+| Start a Codex task | Watch for the laptop, a request for input, a result to review or an “oops” face. |
+
+<a id="motions"></a>
 
 ## 🎬 Motion library
 
-Every live preview uses the shipped 80 ms phase cadence. The cards below show the state name used by Codex, the trigger, and a direct route to every source frame.
+Each GIF loops for comparison. The desktop app decides when a state starts and ends. Select a preview to open its transparent PNG frames.
+
+### 🍊 The idle wave
 
 <p>
-  <img src="assets/gifs/idle.gif" alt="Lulu expressive idle" width="124" align="left">
-  <strong>🌿 Expressive idle</strong><br>
-  <sub><code>idle</code> · 20 phases · 1.60 s</sub><br><br>
-  Appears when no task status is active and the pointer is in the neutral dead zone. The image-time loop adds breathing, blink, mouth movement, a one-paw wave, and a neutral return.<br>
-  <a href="assets/state-phases/idle/">Open all 20 runtime phases →</a>
+  <a href="assets/chatgpt/frames/idle/"><img src="assets/chatgpt/idle.gif" alt="Lulu blinks, tilts her head, opens her mouth and waves with one paw" width="144" align="left"></a>
+  <strong>Just saying hi</strong><br>
+  <sub><code>idle</code> · 60 frames · 4.80&nbsp;s</sub><br><br>
+  A blink, a small smile, then one paw rises, waves and settles at her side. The other stays down. Fourteen distinct poses and a few deliberate pauses give the gesture its rhythm.
 </p>
 <br clear="left">
 
-<p>
-  <img src="assets/gifs/running-right.gif" alt="Lulu running right" width="124" align="left">
-  <strong>➡️ Run right</strong><br>
-  <sub><code>running-right</code> · 20 unique phases · 2 × 0.80 s</sub><br><br>
-  Appears while the floating pet is dragged toward screen-right. Two distinct two-step cycles alternate matching yellow legs and opposing arms without tail-like rear shapes.<br>
-  <a href="assets/state-phases/running-right/">Open all 20 runtime phases →</a>
-</p>
-<br clear="left">
+### 🎀 Greetings &amp; task reactions
 
-<p>
-  <img src="assets/gifs/running-left.gif" alt="Lulu running left" width="124" align="left">
-  <strong>⬅️ Run left</strong><br>
-  <sub><code>running-left</code> · 20 unique phases · 2 × 0.80 s</sub><br><br>
-  Appears while the floating pet is dragged toward screen-left. It is a framewise mirror of the approved rightward gait, preserving phase order and timing.<br>
-  <a href="assets/state-phases/running-left/">Open all 20 runtime phases →</a>
-</p>
-<br clear="left">
+These six sequences use four poses each. The laptop belongs to `running`; the directional runs below are for dragging.
 
-<p>
-  <img src="assets/gifs/waving.gif" alt="Lulu greeting" width="124" align="left">
-  <strong>👋 Greeting</strong><br>
-  <sub><code>waving</code> · 20 phases · 1.60 s</sub><br><br>
-  Appears as the first-awake greeting after Lulu is woken.<br>
-  <a href="assets/state-phases/waving/">Open all 20 runtime phases →</a>
-</p>
-<br clear="left">
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/waving/"><img src="assets/chatgpt/waving.gif" alt="Lulu waves, then smiles" width="132"></a><br>
+      <strong>Hello!</strong><br>
+      On wake<br>
+      <sub><code>waving</code><br>0.70&nbsp;s</sub>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/transformation/"><img src="assets/chatgpt/transformation.gif" alt="Lulu jumps into a pink dress and back into shorts" width="132"></a><br>
+      <strong>Lumei</strong><br>
+      On hover<br>
+      <sub><code>jumping</code><br>0.84&nbsp;s</sub>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running/"><img src="assets/chatgpt/running.gif" alt="Lulu looks up from her little laptop" width="132"></a><br>
+      <strong>At work</strong><br>
+      Task active<br>
+      <sub><code>running</code><br>0.82&nbsp;s</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/waiting/"><img src="assets/chatgpt/waiting.gif" alt="Lulu brings her paws together" width="132"></a><br>
+      <strong>Your turn</strong><br>
+      Needs input<br>
+      <sub><code>waiting</code><br>1.01&nbsp;s</sub>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/review/"><img src="assets/chatgpt/review.gif" alt="Lulu rests one paw on her chin" width="132"></a><br>
+      <strong>Review</strong><br>
+      Result ready<br>
+      <sub><code>review</code><br>1.03&nbsp;s</sub>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/failed/"><img src="assets/chatgpt/failed.gif" alt="Lulu covers her face with her paws" width="132"></a><br>
+      <strong>Oops!</strong><br>
+      Task failed<br>
+      <sub><code>failed</code><br>1.22&nbsp;s</sub>
+    </td>
+  </tr>
+</table>
 
-<p>
-  <img src="assets/gifs/jumping.gif" alt="Lulu jumping" width="124" align="left">
-  <strong>✨ Jump</strong><br>
-  <sub><code>jumping</code> · 20 phases · 1.60 s</sub><br><br>
-  Appears when the pointer enters or hovers over Lulu.<br>
-  <a href="assets/state-phases/jumping/">Open all 20 runtime phases →</a>
-</p>
-<br clear="left">
+### 🧭 Run &amp; look around
 
-<p>
-  <img src="assets/gifs/failed.gif" alt="Lulu blocked reaction" width="124" align="left">
-  <strong>🌧️ Blocked</strong><br>
-  <sub><code>failed</code> · 20 phases · 1.60 s</sub><br><br>
-  Appears when a chat fails, is blocked, or encounters a system error.<br>
-  <a href="assets/state-phases/failed/">Open all 20 runtime phases →</a>
-</p>
-<br clear="left">
+Drag Lulu in the direction of an arrow. Each run takes **4 frames and 0.48 s**. The two sideways runs are `running-left` and `running-right`. Six more headings cover vertical and diagonal drags.
 
-<p>
-  <img src="assets/gifs/waiting.gif" alt="Lulu waiting for input" width="124" align="left">
-  <strong>🙋 Needs input</strong><br>
-  <sub><code>waiting</code> · 20 phases · 1.60 s</sub><br><br>
-  Appears when Codex needs approval, an answer, or another user decision.<br>
-  <a href="assets/state-phases/waiting/">Open all 20 runtime phases →</a>
-</p>
-<br clear="left">
+In the center, the **16 gaze angles** sweep clockwise from above in 22.5° steps. On the desktop the pointer picks the angle; Lulu doesn’t spin on her own.
 
-<p>
-  <img src="assets/gifs/running.gif" alt="Lulu working on a computer" width="124" align="left">
-  <strong>💻 Working</strong><br>
-  <sub><code>running</code> · 20 unique phases · 1.60 s</sub><br><br>
-  Appears while a chat is actively working. Lulu types, blinks, reads the screen, and alternates paws; both arms remain continuously attached in every phase.<br>
-  <a href="assets/state-phases/running/">Open all 20 runtime phases →</a>
-</p>
-<br clear="left">
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running-up-left/"><img src="assets/chatgpt/running-up-left.gif" alt="↖ Up left" width="118"></a><br>
+      <strong>↖ Up left</strong>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running-up/"><img src="assets/chatgpt/running-up.gif" alt="↑ Up" width="118"></a><br>
+      <strong>↑ Up</strong>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running-up-right/"><img src="assets/chatgpt/running-up-right.gif" alt="↗ Up right" width="118"></a><br>
+      <strong>↗ Up right</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running-left/"><img src="assets/chatgpt/running-left.gif" alt="← Left" width="118"></a><br>
+      <strong>← Left</strong>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/look-directions/"><img src="assets/chatgpt/look-directions.gif" alt="16 gazes" width="118"></a><br>
+      <strong>16 gazes</strong>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running-right/"><img src="assets/chatgpt/running-right.gif" alt="Right →" width="118"></a><br>
+      <strong>Right →</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running-down-left/"><img src="assets/chatgpt/running-down-left.gif" alt="↙ Down left" width="118"></a><br>
+      <strong>↙ Down left</strong>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running-down/"><img src="assets/chatgpt/running-down.gif" alt="↓ Down" width="118"></a><br>
+      <strong>↓ Down</strong>
+    </td>
+    <td align="center" valign="top" width="280">
+      <a href="assets/chatgpt/frames/running-down-right/"><img src="assets/chatgpt/running-down-right.gif" alt="↘ Down right" width="118"></a><br>
+      <strong>↘ Down right</strong>
+    </td>
+  </tr>
+</table>
 
-<p>
-  <img src="assets/gifs/review.gif" alt="Lulu reviewing output" width="124" align="left">
-  <strong>✅ Ready / review</strong><br>
-  <sub><code>review</code> · 20 phases · 1.60 s</sub><br><br>
-  Appears when a chat has completed and has unread activity ready to inspect.<br>
-  <a href="assets/state-phases/review/">Open all 20 runtime phases →</a>
-</p>
-<br clear="left">
-
-<p>
-  <img src="assets/gifs/look-directions.gif" alt="Lulu looking in 16 directions" width="124" align="left">
-  <strong>👀 Look around</strong><br>
-  <sub>rows 9–10 · 16 clockwise directions</sub><br><br>
-  Follows the pointer while Lulu is idle, working, or greeting. The neutral/front dead zone falls back to the expressive idle.<br>
-  <a href="assets/frames/look-directions/">Open all 16 direction frames →</a>
-</p>
-<br clear="left">
-
-### 🏃 Directional gait study
-
-Both travel directions use 20 distinct poses split into two complete 10-phase gait cycles. Each gait takes 0.80 seconds inside the shared 1.60-second image-time clock; the leftward set is a framewise mirror, so cadence, body registration, and footfall order remain identical in either direction.
-
-<p align="center">
-  <img src="assets/directional-gait.png" alt="Capybara Lulu 20-phase right and left running gait study" width="100%">
-</p>
-
-> [!NOTE]
-> When several chats are active, the official priority is **Needs input → Blocked → Ready → Running**. Selecting Lulu returns you to ChatGPT; selecting an item in the activity tray opens that chat. See the official [Pets documentation](https://learn.chatgpt.com/docs/pets?surface=app).
-
-README GIFs retain transparent backgrounds so Lulu sits naturally on light and dark GitHub themes. The overview sheets use a pure white editorial canvas; all runtime-phase and native source PNGs retain their original transparency.
+<a id="frames"></a>
 
 ## 🖼️ Every animation frame
 
-All 180 state phases are available as individual transparent PNGs under [`assets/state-phases`](assets/state-phases/), with 16 direction frames completing the 196-frame runtime gallery below. The 87 native/static source cells remain under [`assets/frames`](assets/frames/). Timing, clip ownership, and phase sources live in [`assets/state-phases.json`](assets/state-phases.json) and [`assets/frames/manifest.json`](assets/frames/manifest.json).
-
-<p align="center">
-  <img src="assets/all-frames.png" alt="All Capybara Lulu animation frames" width="100%">
-</p>
-
-### 🌿 Expressive idle timeline
-
-The 20-phase idle loop is deliberately dense: it returns through lower transition poses rather than snapping from a raised paw to neutral. The viewer-right paw waves; the viewer-left paw stays lowered.
-
-<p align="center">
-  <img src="assets/idle-frames.png" alt="Capybara Lulu expressive idle frame timeline" width="100%">
-</p>
-
-### 👀 Sprite atlas and gaze QA
+All four sheets come from the [installed ChatGPT atlas](chatgpt/spritesheet.webp), including the holds in idle. Expand a white contact sheet, or browse the [132 transparent PNGs](assets/chatgpt/frames/) and [frame timings](assets/chatgpt/manifest.json).
 
 <details>
-<summary>🧩 Open the full 8 × 11 sprite atlas contact sheet</summary>
+<summary><strong>01　Idle · 60 frames in 4.80 seconds</strong></summary>
 
-<p align="center">
-  <img src="assets/sprite-atlas.png" alt="Capybara Lulu sprite atlas contact sheet" width="100%">
-</p>
+<img src="assets/chatgpt/idle-frames.png" alt="Idle · 60 frames in 4.80 seconds" width="100%">
 
 </details>
 
 <details>
-<summary>🧭 Open the neutral plus 16-direction gaze sheet</summary>
+<summary><strong>02　Six reactions · 24 frames</strong></summary>
 
-<p align="center">
-  <img src="assets/look-directions.png" alt="Capybara Lulu 16-direction gaze sheet" width="100%">
-</p>
+<img src="assets/chatgpt/actions.png" alt="Six reactions · 24 frames" width="100%">
 
 </details>
 
-## 🐾 Install in Codex
+<details>
+<summary><strong>03　Eight running directions · 32 frames</strong></summary>
 
-### ⚡ One-command local install
+<img src="assets/chatgpt/runs.png" alt="Eight running directions · 32 frames" width="100%">
 
-Download or clone the repository, then run this from the project root:
+</details>
+
+<details>
+<summary><strong>04　Following the pointer · 16 angles</strong></summary>
+
+<img src="assets/chatgpt/gaze.png" alt="Following the pointer · 16 angles" width="100%">
+
+</details>
+
+<a id="install"></a>
+
+## 🐾 Install on ChatGPT desktop
+
+The [native ChatGPT pack](chatgpt/) is the default. All you need is Python 3. No Pillow, standalone player or client patch is required. [Download the ZIP](https://github.com/srwang0506/HatchPet-CapybaraLulu/archive/refs/heads/main.zip), extract it and run the last line inside the folder, or use Git:
 
 ```bash
+git clone https://github.com/srwang0506/HatchPet-CapybaraLulu.git
+cd HatchPet-CapybaraLulu
 python3 scripts/install.py
 ```
 
-The installer:
+Fully quit and reopen ChatGPT. Select **水豚噜噜** in **Settings → Pets** if needed. On clients with `/pet` you can wake Lulu or tuck her away from a chat.
 
-1. copies `pet/pet.json` and `pet/spritesheet.webp` to `~/.codex/pets/capybara-lulu/`;
-2. backs up an existing installation under `~/.codex/backups/capybara-lulu/`;
-3. sets `[desktop].selected-avatar-id` to `custom:capybara-lulu` in `~/.codex/config.toml`.
+| Installation | Run from the project root |
+| :--- | :--- |
+| Install and select Lulu for ChatGPT | `python3 scripts/install.py` |
+| Install without changing your selection | `python3 scripts/install.py --no-select` |
+| Set the configuration directory | `python3 scripts/install.py --codex-home ~/.codex` |
+| Switch to the 11-row Codex compatibility pack | `python3 scripts/install.py --codex` |
 
-Use `python3 scripts/install.py --no-select` if you only want to stage the pet. Fully quit and reopen the ChatGPT desktop app after installation because the custom-pet list is process-cached.
+The existing `--chatgpt` flag is an alias for the default. Both packs use the ID `capybara-lulu`. The installer backs up your current folder under `~/.codex/backups/capybara-lulu/` before replacing it. To return to ChatGPT, run the default command again.
 
-### 🧰 Manual install
+> [!NOTE]
+> **Seeing a still image?** Use the two original files locally. In our test the account upload converted the animated WebP to a single PNG, losing the idle loop. If your client cannot read the 17-row atlas, try `--codex`.
 
-macOS and Linux:
+<details>
+<summary><strong>Manual install, file locations and selection</strong></summary>
+
+Back up existing files first. Keep [pet.json](chatgpt/pet.json) and [spritesheet.webp](chatgpt/spritesheet.webp) together in `~/.codex/pets/capybara-lulu/`. Don’t mix files from the two packs.
+
+**macOS / Linux**
 
 ```bash
 mkdir -p ~/.codex/pets/capybara-lulu
-cp pet/pet.json pet/spritesheet.webp ~/.codex/pets/capybara-lulu/
+cp chatgpt/pet.json chatgpt/spritesheet.webp ~/.codex/pets/capybara-lulu/
 ```
 
-Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
 $target = Join-Path $HOME ".codex/pets/capybara-lulu"
 New-Item -ItemType Directory -Force -Path $target | Out-Null
-Copy-Item pet/pet.json, pet/spritesheet.webp -Destination $target -Force
+Copy-Item chatgpt/pet.json, chatgpt/spritesheet.webp -Destination $target -Force
 ```
 
-Then open **Settings → Pets**, choose **Refresh**, and select **水豚噜噜**. Use `/pet`, **Wake Pet**, or **Tuck Away Pet** to show or hide the floating overlay. The selected pet and its position persist across restarts.
-
-If the current client does not select Lulu through the UI, add this to `~/.codex/config.toml` and restart:
+The default installer also sets the following selection in `~/.codex/config.toml`. For manual selection, edit the existing `[desktop]` section if present, then restart the app.
 
 ```toml
 [desktop]
 selected-avatar-id = "custom:capybara-lulu"
 ```
 
-### 🔁 Keep task animations looping at their original speed (macOS, optional)
+</details>
 
-The desktop renderer normally plays a non-idle row three times and then falls back to idle, even when Codex is still working or waiting. This opt-in patch keeps the selected action repeating for the full lifetime of its real desktop state. It does **not** slow frames down, delay state changes, or keep a completed working state alive.
+## ⚙️ Codex &amp; Claude Code
 
-The patch verifies ASAR integrity and creates a timestamped backup before writing:
+| Environment | How to use Lulu |
+| :--- | :--- |
+| **ChatGPT desktop** | Use the default [17-row local pack](chatgpt/). All previews above come from this pack. |
+| **Codex and CLI** | For clients expecting the older format, use the [11-row compatibility pack](pet/). In a graphics-capable terminal, type `/pets` or `/pet` and select **水豚噜噜**. |
+| **Codex IDE extension** | Open the desktop app alongside the IDE for the floating pet. |
+| **Claude Code** | Run `claude` at the project root and follow [CLAUDE.md](CLAUDE.md) for maintenance. Copying either pack into `~/.claude` won’t enable an overlay. |
 
-```bash
-node hatch-pet/scripts/patch_codex_pet_playback.mjs --check /Applications/ChatGPT.app
-node hatch-pet/scripts/patch_codex_pet_playback.mjs --apply /Applications/ChatGPT.app
-```
+<details>
+<summary><strong>Codex compatibility only: reduced motion and authoring tools</strong></summary>
 
-Fully quit and reopen ChatGPT afterward. Application updates may replace the renderer patch; rerun `--check` after an update. The command output includes `backupDir` for an exact restore if needed.
-
-### ⌨️ Codex CLI
-
-In an interactive Codex CLI session, enter `/pets` or `/pet` and choose **水豚噜噜**. Terminal pets require iTerm2 3.6+, Kitty graphics, or Sixel support and are unavailable inside tmux and Zellij. The IDE extension does not provide a pet picker or floating overlay.
-
-### 🔗 HTTPS install link
-
-Codex accepts pet install links with an HTTPS spritesheet URL. This repository's ready-to-share link is:
-
-```text
-codex://pets/install?name=%E6%B0%B4%E8%B1%9A%E5%99%9C%E5%99%9C&description=Capybara%20Lulu%20desktop%20pet&imageUrl=https%3A%2F%2Fraw.githubusercontent.com%2Fsrwang0506%2FHatchPet-CapybaraLulu%2Fmain%2Fpet%2Fspritesheet.webp&spriteVersionNumber=2
-```
-
-Only `name`, `description`, `imageUrl`, and `spriteVersionNumber` are accepted. `imageUrl` must be an absolute HTTPS URL. `spriteVersionNumber=2` is the Codex 8 × 11 sprite protocol; it is not this project's release number.
-
-## ⚙️ Codex and Claude Code configuration
-
-| Surface | Availability | Recommended setup |
-| :--- | :---: | :--- |
-| 🟢 **ChatGPT desktop · Codex** | **Native overlay** | Run `python3 scripts/install.py`, restart the app, then select **水豚噜噜** in **Settings → Pets**. |
-| 🟠 **Codex CLI** | **Native in supported terminals** | Install the same local package, then use `/pets` in iTerm2 3.6+, Kitty graphics, or a Sixel-capable terminal. |
-| ⚪ **Codex IDE extension** | **No pet surface** | Use the desktop app or Codex CLI when you want Lulu visible as a companion. |
-| 🔵 **Claude Code** | **Project maintenance only** | Claude can edit the repository, source frames, and docs; copying `pet/` into `~/.claude` does not create a desktop overlay. |
-
-Claude Code can still maintain the project cleanly:
+For less motion, switch to the compatibility pack before replacing its animated sheet, then restart. Never pair the 11-row static atlas with the 17-row manifest.
 
 ```bash
-git clone https://github.com/srwang0506/HatchPet-CapybaraLulu.git
-cd HatchPet-CapybaraLulu
-claude
-```
-
-The checked-in [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md) preserve Lulu's identity and validation rules. Claude Code discovers project instructions from `CLAUDE.md`; its reusable skills live under `~/.claude/skills/` or `.claude/skills/`, as described in Anthropic's official [Skills documentation](https://code.claude.com/docs/en/skills).
-
-The bundled [`hatch-pet`](hatch-pet/) workflow is the Codex authoring and QA tool used to build this pet. It calls Codex image-generation capabilities and writes the Codex pet contract, so copying it into Claude Code does **not** add a pet renderer or guarantee that its image-generation steps are available. A true Claude Code desktop companion would need a separate renderer and a hook bridge; this repository does not pretend that native support exists.
-
-## 🧩 Optional: install the authoring skill in Codex
-
-The repository includes the upgraded `hatch-pet` skill with synchronized 16–24 phase native-state packaging, 12–15 visual-motion libraries, complete-row limb QA, 9-state validation, and 16-direction validation.
-
-```bash
-mkdir -p ~/.codex/skills/hatch-pet
-rsync -a hatch-pet/ ~/.codex/skills/hatch-pet/
-```
-
-Restart Codex or reload skills, then invoke `$hatch-pet` when creating or repairing a pet. This step is optional for using Lulu; the ready-to-install pet is already in [`pet/`](pet/).
-
-## ♿ Reduced motion
-
-The replacement below is for the 11-row Codex pack only. Run `python3 scripts/install.py` first if you installed the 17-row pack.
-
-Official pets respect the operating system reduced-motion preference. This project's smooth state runtime uses the animated WebP image clock, which can continue even when JavaScript sprite timers are reduced. If continuous image-time motion is not appropriate, replace the installed runtime with the static QA atlas:
-
-```bash
+python3 scripts/install.py --codex
 cp assets/spritesheet-static.webp ~/.codex/pets/capybara-lulu/spritesheet.webp
 ```
 
-Restart the app afterward. The nine task states and 16 look directions remain available; only the synchronized image-time wrapper is removed.
+The optional [hatch-pet workflow](hatch-pet/) is for creating and testing Codex pets. To use it, copy the directory to `~/.codex/skills/hatch-pet/`, reload skills and invoke `$hatch-pet`. Lulu herself does not require it. [Compatibility checks](CONTRIBUTING.md#codex-validation)
 
-## 🧪 Development and validation
+</details>
 
-Create an environment and rebuild the public galleries:
+## 🧪 Build &amp; verify
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/build_gallery.py
-```
-
-Validate both the static source and the complete animated runtime:
+For contributors only. Use Python 3.12 to rebuild both galleries and test the native atlas, GIF timing and masks, README references and installer switching.
 
 ```bash
-python hatch-pet/scripts/validate_atlas.py \
-  assets/spritesheet-static.webp \
-  --chroma-key '#FF00FF' \
-  --require-v2
-
-python hatch-pet/scripts/validate_atlas.py \
-  pet/spritesheet.webp \
-  --chroma-key '#FF00FF' \
-  --require-v2 \
-  --allow-animated \
-  --allow-transparent-rgb-residue
-
-python hatch-pet/scripts/validate_smooth_state_webp.py \
-  pet/spritesheet.webp \
-  --source-atlas assets/spritesheet-static.webp \
-  --phase-manifest assets/state-phases.json \
-  --require-all-states \
-  --min-motion-clips 12 \
-  --max-motion-clips 15
-
-python hatch-pet/scripts/measure_motion_phase_continuity.py \
-  assets/state-phases/running \
-  --expected-count 20 \
-  --chroma-key '#FF00FF'
-
-python hatch-pet/scripts/measure_motion_phase_continuity.py \
-  assets/state-phases/running-right \
-  --expected-count 20 \
-  --max-area-ratio 1.26 \
-  --max-centroid-shift 18 \
-  --chroma-key '#FF00FF'
-
-python hatch-pet/scripts/measure_motion_phase_continuity.py \
-  assets/state-phases/running-left \
-  --expected-count 20 \
-  --max-area-ratio 1.26 \
-  --max-centroid-shift 18 \
-  --chroma-key '#FF00FF'
-
-python -m unittest discover -s hatch-pet/tests -v
+python3 -m pip install -r requirements.txt
+python3 scripts/build_gallery.py
+python3 -m unittest discover -s hatch-pet/tests -v
 ```
 
-The tests also verify the ChatGPT pack’s 60-frame clock, synchronized idle columns and installer backups. Acceptance targets for the original Codex pack:
+[Contribute](CONTRIBUTING.md) · [Project conventions](AGENTS.md) · [Automated checks](https://github.com/srwang0506/HatchPet-CapybaraLulu/actions) · [Report a security issue](SECURITY.md)
 
-- static and runtime atlases are exactly 1536 × 2288 RGBA;
-- `spriteVersionNumber` remains `2`;
-- runtime contains 20 phases totaling 1600 ms and loops indefinitely;
-- all renderer-selectable columns in all nine native rows remain phase-synchronized;
-- both look rows remain render-identical to the static QA atlas;
-- all 15 named visual motions remain mapped to real native triggers;
-- both directional runs contain 20 distinct poses forming two complete 0.80-second gaits, and the left loop is the exact framewise mirror of the approved right loop with phase order preserved;
-- both running legs use the same yellow plush palette with no dark ownership marker;
-- no eyebrows, tail, detached or extra limbs, limb switching, gait reversal, or baseline pop appears.
+## 📜 License &amp; credits
 
-## 🗂️ Repository layout
-
-```text
-capybara-lulu/
-├── assets/                 # teaser, avatar, GIFs, 267 transparent PNGs, QA sheets
-├── hatch-pet/              # authoring skill, deterministic tools, references, tests
-├── pet/                    # install-ready Codex package
-├── chatgpt/                # native local ChatGPT desktop package
-├── scripts/                # installer and gallery builder
-├── AGENTS.md               # Codex contributor constraints
-├── CLAUDE.md               # Claude Code project context
-├── README.md               # English documentation
-└── README.zh-CN.md         # 简体中文文档
-```
-
-## 🤝 Contributing
-
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing art or timing. Visual changes must include regenerated GIFs and galleries plus deterministic validation. Security issues should follow [`SECURITY.md`](SECURITY.md).
-
-## 📜 License and names
-
-Code, documentation, and repository assets are provided under the [Apache License 2.0](LICENSE), subject to the rights described in [`NOTICE`](NOTICE). This is an independent project and is not affiliated with OpenAI or Anthropic. Codex, ChatGPT, Claude, and Claude Code remain the property of their respective owners.
+Code, documentation and assets are provided under the [Apache License 2.0](LICENSE), subject to the rights in [NOTICE](NOTICE). This independent project is not affiliated with OpenAI or Anthropic. Product names belong to their respective owners.

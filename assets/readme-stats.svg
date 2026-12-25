@@ -1,40 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title description">
-  <title id="title">Capybara Lulu project statistics</title>
-  <desc id="description">Twenty synchronized image-time phases, fifteen named visual motions, nine native states, and sixteen look directions.</desc>
-
-  <g transform="translate(10 12)">
-    <rect width="280" height="196" rx="28" fill="#fff2e5" stroke="#f5d6b7" stroke-width="2"/>
-    <rect x="22" y="22" width="44" height="8" rx="4" fill="#f36a10"/>
-    <circle cx="250" cy="30" r="8" fill="#7d9b2e"/>
-    <text x="22" y="105" fill="#4c2a16" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="66" font-weight="800">20</text>
-    <text x="22" y="140" fill="#f36a10" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="2.2">IMAGE-TIME</text>
-    <text x="22" y="169" fill="#795647" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="17" font-weight="500">phases · 1.60 s</text>
-  </g>
-
-  <g transform="translate(310 12)">
-    <rect width="280" height="196" rx="28" fill="#fffaf2" stroke="#f1dfc9" stroke-width="2"/>
-    <rect x="22" y="22" width="44" height="8" rx="4" fill="#7d9b2e"/>
-    <circle cx="250" cy="30" r="8" fill="#f36a10"/>
-    <text x="22" y="105" fill="#4c2a16" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="66" font-weight="800">15</text>
-    <text x="22" y="140" fill="#7d9b2e" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="2.2">VISUAL MOTIONS</text>
-    <text x="22" y="169" fill="#795647" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="17" font-weight="500">named motion clips</text>
-  </g>
-
-  <g transform="translate(610 12)">
-    <rect width="280" height="196" rx="28" fill="#f4f7e9" stroke="#dce6bf" stroke-width="2"/>
-    <rect x="22" y="22" width="44" height="8" rx="4" fill="#7d9b2e"/>
-    <circle cx="250" cy="30" r="8" fill="#f36a10"/>
-    <text x="22" y="105" fill="#4c2a16" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="66" font-weight="800">9</text>
-    <text x="22" y="140" fill="#7d9b2e" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="2.2">NATIVE STATES</text>
-    <text x="22" y="169" fill="#795647" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="17" font-weight="500">real desktop triggers</text>
-  </g>
-
-  <g transform="translate(910 12)">
-    <rect width="280" height="196" rx="28" fill="#fff6ec" stroke="#f2dcc5" stroke-width="2"/>
-    <rect x="22" y="22" width="44" height="8" rx="4" fill="#f36a10"/>
-    <circle cx="250" cy="30" r="8" fill="#7d9b2e"/>
-    <text x="22" y="105" fill="#4c2a16" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="66" font-weight="800">16</text>
-    <text x="22" y="140" fill="#f36a10" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="2.2">LOOK DIRECTIONS</text>
-    <text x="22" y="169" fill="#795647" font-family="Avenir Next, Trebuchet MS, Arial, sans-serif" font-size="17" font-weight="500">22.5° clock steps</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="196" viewBox="0 0 1200 196" role="img" aria-labelledby="title desc">
+  <title id="title">Capybara Lulu · ChatGPT desktop</title>
+  <desc id="desc">60 idle frames, 9 native states, 8 run directions and 16 gaze directions.</desc>
+  <g font-family="Avenir Next, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#492b19">
+    <g transform="translate(0 4)">
+      <rect width="288" height="188" rx="26" fill="#fff1e1"/>
+      <g transform="translate(208 24)" fill="none" stroke="#b84f13" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="28" cy="28" r="22"/>
+        <path d="M28 15v14l10 6M21 3h14"/>
+      </g>
+      <text x="24" y="81" font-size="72" font-weight="800" fill="#b84f13">60</text>
+      <text x="26" y="126" font-size="27" font-weight="700">Idle frames</text>
+      <text x="26" y="161" font-size="21" fill="#71523f">14 poses · 4.8 s</text>
+    </g>
+    <g transform="translate(304 4)">
+      <rect width="288" height="188" rx="26" fill="#f1f5e6"/>
+      <g transform="translate(208 24)" fill="none" stroke="#597630" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M9 29V15Q9 7 17 7H43Q51 7 51 15V29Q51 37 43 37H31L20 46V37H17Q9 37 9 29Z"/>
+        <path d="M21 23c3 8 15 8 18 0"/>
+      </g>
+      <text x="24" y="81" font-size="72" font-weight="800" fill="#597630">9</text>
+      <text x="26" y="126" font-size="27" font-weight="700">Native states</text>
+      <text x="26" y="161" font-size="21" fill="#71523f">Idle, tasks &amp; play</text>
+    </g>
+    <g transform="translate(608 4)">
+      <rect width="288" height="188" rx="26" fill="#fff6da"/>
+      <g transform="translate(208 24)" fill="none" stroke="#9c6113" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="28" cy="28" r="23"/>
+        <path d="m40 15-7 18-18 7 7-18Zm-18 7 11 11"/>
+      </g>
+      <text x="24" y="81" font-size="72" font-weight="800" fill="#9c6113">8</text>
+      <text x="26" y="126" font-size="27" font-weight="700">Run directions</text>
+      <text x="26" y="161" font-size="21" fill="#71523f">4 frames each</text>
+    </g>
+    <g transform="translate(912 4)">
+      <rect width="288" height="188" rx="26" fill="#ffefeb"/>
+      <g transform="translate(208 24)" fill="none" stroke="#b45149" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 28Q28-6 53 28Q28 62 3 28Z"/>
+        <circle cx="28" cy="28" r="8"/>
+      </g>
+      <text x="24" y="81" font-size="72" font-weight="800" fill="#b45149">16</text>
+      <text x="26" y="126" font-size="27" font-weight="700">Gaze directions</text>
+      <text x="26" y="161" font-size="21" fill="#71523f">Every 22.5°</text>
+    </g>
   </g>
 </svg>

@@ -1,0 +1,435 @@
+{
+  "source": "chatgpt/spritesheet.webp",
+  "sha256": "fd0ff7da17711a9844cb7269ea1419880e88216092bd46c8e093dc3fb94b7e31",
+  "cell": [
+    192,
+    208
+  ],
+  "animations": {
+    "idle": {
+      "atlas_rows": [
+        0
+      ],
+      "gif": "assets/chatgpt/idle.gif",
+      "frames": [
+        "assets/chatgpt/frames/idle/00.png",
+        "assets/chatgpt/frames/idle/01.png",
+        "assets/chatgpt/frames/idle/02.png",
+        "assets/chatgpt/frames/idle/03.png",
+        "assets/chatgpt/frames/idle/04.png",
+        "assets/chatgpt/frames/idle/05.png",
+        "assets/chatgpt/frames/idle/06.png",
+        "assets/chatgpt/frames/idle/07.png",
+        "assets/chatgpt/frames/idle/08.png",
+        "assets/chatgpt/frames/idle/09.png",
+        "assets/chatgpt/frames/idle/10.png",
+        "assets/chatgpt/frames/idle/11.png",
+        "assets/chatgpt/frames/idle/12.png",
+        "assets/chatgpt/frames/idle/13.png",
+        "assets/chatgpt/frames/idle/14.png",
+        "assets/chatgpt/frames/idle/15.png",
+        "assets/chatgpt/frames/idle/16.png",
+        "assets/chatgpt/frames/idle/17.png",
+        "assets/chatgpt/frames/idle/18.png",
+        "assets/chatgpt/frames/idle/19.png",
+        "assets/chatgpt/frames/idle/20.png",
+        "assets/chatgpt/frames/idle/21.png",
+        "assets/chatgpt/frames/idle/22.png",
+        "assets/chatgpt/frames/idle/23.png",
+        "assets/chatgpt/frames/idle/24.png",
+        "assets/chatgpt/frames/idle/25.png",
+        "assets/chatgpt/frames/idle/26.png",
+        "assets/chatgpt/frames/idle/27.png",
+        "assets/chatgpt/frames/idle/28.png",
+        "assets/chatgpt/frames/idle/29.png",
+        "assets/chatgpt/frames/idle/30.png",
+        "assets/chatgpt/frames/idle/31.png",
+        "assets/chatgpt/frames/idle/32.png",
+        "assets/chatgpt/frames/idle/33.png",
+        "assets/chatgpt/frames/idle/34.png",
+        "assets/chatgpt/frames/idle/35.png",
+        "assets/chatgpt/frames/idle/36.png",
+        "assets/chatgpt/frames/idle/37.png",
+        "assets/chatgpt/frames/idle/38.png",
+        "assets/chatgpt/frames/idle/39.png",
+        "assets/chatgpt/frames/idle/40.png",
+        "assets/chatgpt/frames/idle/41.png",
+        "assets/chatgpt/frames/idle/42.png",
+        "assets/chatgpt/frames/idle/43.png",
+        "assets/chatgpt/frames/idle/44.png",
+        "assets/chatgpt/frames/idle/45.png",
+        "assets/chatgpt/frames/idle/46.png",
+        "assets/chatgpt/frames/idle/47.png",
+        "assets/chatgpt/frames/idle/48.png",
+        "assets/chatgpt/frames/idle/49.png",
+        "assets/chatgpt/frames/idle/50.png",
+        "assets/chatgpt/frames/idle/51.png",
+        "assets/chatgpt/frames/idle/52.png",
+        "assets/chatgpt/frames/idle/53.png",
+        "assets/chatgpt/frames/idle/54.png",
+        "assets/chatgpt/frames/idle/55.png",
+        "assets/chatgpt/frames/idle/56.png",
+        "assets/chatgpt/frames/idle/57.png",
+        "assets/chatgpt/frames/idle/58.png",
+        "assets/chatgpt/frames/idle/59.png"
+      ],
+      "preview_ms": [
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100,
+        90,
+        70,
+        60,
+        80,
+        100
+      ]
+    },
+    "running-right": {
+      "atlas_rows": [
+        1
+      ],
+      "gif": "assets/chatgpt/running-right.gif",
+      "frames": [
+        "assets/chatgpt/frames/running-right/00.png",
+        "assets/chatgpt/frames/running-right/01.png",
+        "assets/chatgpt/frames/running-right/02.png",
+        "assets/chatgpt/frames/running-right/03.png"
+      ],
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "running-left": {
+      "atlas_rows": [
+        2
+      ],
+      "gif": "assets/chatgpt/running-left.gif",
+      "frames": [
+        "assets/chatgpt/frames/running-left/00.png",
+        "assets/chatgpt/frames/running-left/01.png",
+        "assets/chatgpt/frames/running-left/02.png",
+        "assets/chatgpt/frames/running-left/03.png"
+      ],
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "waving": {
+      "atlas_rows": [
+        3
+      ],
+      "gif": "assets/chatgpt/waving.gif",
+      "frames": [
+        "assets/chatgpt/frames/waving/00.png",
+        "assets/chatgpt/frames/waving/01.png",
+        "assets/chatgpt/frames/waving/02.png",
+        "assets/chatgpt/frames/waving/03.png"
+      ],
+      "preview_ms": [
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    "transformation": {
+      "atlas_rows": [
+        4
+      ],
+      "gif": "assets/chatgpt/transformation.gif",
+      "frames": [
+        "assets/chatgpt/frames/transformation/00.png",
+        "assets/chatgpt/frames/transformation/01.png",
+        "assets/chatgpt/frames/transformation/02.png",
+        "assets/chatgpt/frames/transformation/03.png"
+      ],
+      "preview_ms": [
+        175,
+        175,
+        175,
+        315
+      ]
+    },
+    "failed": {
+      "atlas_rows": [
+        5
+      ],
+      "gif": "assets/chatgpt/failed.gif",
+      "frames": [
+        "assets/chatgpt/frames/failed/00.png",
+        "assets/chatgpt/frames/failed/01.png",
+        "assets/chatgpt/frames/failed/02.png",
+        "assets/chatgpt/frames/failed/03.png"
+      ],
+      "preview_ms": [
+        280,
+        280,
+        280,
+        380
+      ]
+    },
+    "waiting": {
+      "atlas_rows": [
+        6
+      ],
+      "gif": "assets/chatgpt/waiting.gif",
+      "frames": [
+        "assets/chatgpt/frames/waiting/00.png",
+        "assets/chatgpt/frames/waiting/01.png",
+        "assets/chatgpt/frames/waiting/02.png",
+        "assets/chatgpt/frames/waiting/03.png"
+      ],
+      "preview_ms": [
+        225,
+        225,
+        225,
+        335
+      ]
+    },
+    "running": {
+      "atlas_rows": [
+        7
+      ],
+      "gif": "assets/chatgpt/running.gif",
+      "frames": [
+        "assets/chatgpt/frames/running/00.png",
+        "assets/chatgpt/frames/running/01.png",
+        "assets/chatgpt/frames/running/02.png",
+        "assets/chatgpt/frames/running/03.png"
+      ],
+      "preview_ms": [
+        180,
+        180,
+        180,
+        280
+      ]
+    },
+    "review": {
+      "atlas_rows": [
+        8
+      ],
+      "gif": "assets/chatgpt/review.gif",
+      "frames": [
+        "assets/chatgpt/frames/review/00.png",
+        "assets/chatgpt/frames/review/01.png",
+        "assets/chatgpt/frames/review/02.png",
+        "assets/chatgpt/frames/review/03.png"
+      ],
+      "preview_ms": [
+        225,
+        225,
+        225,
+        355
+      ]
+    },
+    "running-up": {
+      "atlas_rows": [
+        11
+      ],
+      "gif": "assets/chatgpt/running-up.gif",
+      "frames": [
+        "assets/chatgpt/frames/running-up/00.png",
+        "assets/chatgpt/frames/running-up/01.png",
+        "assets/chatgpt/frames/running-up/02.png",
+        "assets/chatgpt/frames/running-up/03.png"
+      ],
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "running-down": {
+      "atlas_rows": [
+        12
+      ],
+      "gif": "assets/chatgpt/running-down.gif",
+      "frames": [
+        "assets/chatgpt/frames/running-down/00.png",
+        "assets/chatgpt/frames/running-down/01.png",
+        "assets/chatgpt/frames/running-down/02.png",
+        "assets/chatgpt/frames/running-down/03.png"
+      ],
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "running-up-right": {
+      "atlas_rows": [
+        13
+      ],
+      "gif": "assets/chatgpt/running-up-right.gif",
+      "frames": [
+        "assets/chatgpt/frames/running-up-right/00.png",
+        "assets/chatgpt/frames/running-up-right/01.png",
+        "assets/chatgpt/frames/running-up-right/02.png",
+        "assets/chatgpt/frames/running-up-right/03.png"
+      ],
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "running-up-left": {
+      "atlas_rows": [
+        14
+      ],
+      "gif": "assets/chatgpt/running-up-left.gif",
+      "frames": [
+        "assets/chatgpt/frames/running-up-left/00.png",
+        "assets/chatgpt/frames/running-up-left/01.png",
+        "assets/chatgpt/frames/running-up-left/02.png",
+        "assets/chatgpt/frames/running-up-left/03.png"
+      ],
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "running-down-right": {
+      "atlas_rows": [
+        15
+      ],
+      "gif": "assets/chatgpt/running-down-right.gif",
+      "frames": [
+        "assets/chatgpt/frames/running-down-right/00.png",
+        "assets/chatgpt/frames/running-down-right/01.png",
+        "assets/chatgpt/frames/running-down-right/02.png",
+        "assets/chatgpt/frames/running-down-right/03.png"
+      ],
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "running-down-left": {
+      "atlas_rows": [
+        16
+      ],
+      "gif": "assets/chatgpt/running-down-left.gif",
+      "frames": [
+        "assets/chatgpt/frames/running-down-left/00.png",
+        "assets/chatgpt/frames/running-down-left/01.png",
+        "assets/chatgpt/frames/running-down-left/02.png",
+        "assets/chatgpt/frames/running-down-left/03.png"
+      ],
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "look-directions": {
+      "atlas_rows": [
+        9,
+        10
+      ],
+      "gif": "assets/chatgpt/look-directions.gif",
+      "frames": [
+        "assets/chatgpt/frames/look-directions/000.png",
+        "assets/chatgpt/frames/look-directions/022.5.png",
+        "assets/chatgpt/frames/look-directions/045.png",
+        "assets/chatgpt/frames/look-directions/067.5.png",
+        "assets/chatgpt/frames/look-directions/090.png",
+        "assets/chatgpt/frames/look-directions/112.5.png",
+        "assets/chatgpt/frames/look-directions/135.png",
+        "assets/chatgpt/frames/look-directions/157.5.png",
+        "assets/chatgpt/frames/look-directions/180.png",
+        "assets/chatgpt/frames/look-directions/202.5.png",
+        "assets/chatgpt/frames/look-directions/225.png",
+        "assets/chatgpt/frames/look-directions/247.5.png",
+        "assets/chatgpt/frames/look-directions/270.png",
+        "assets/chatgpt/frames/look-directions/292.5.png",
+        "assets/chatgpt/frames/look-directions/315.png",
+        "assets/chatgpt/frames/look-directions/337.5.png"
+      ],
+      "preview_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ]
+    }
+  }
+}

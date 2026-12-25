@@ -3,12 +3,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from collections import OrderedDict
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageSequence
+from PIL import GifImagePlugin, Image, ImageDraw, ImageFont, ImageSequence
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
@@ -204,19 +205,170 @@ def save_gif(name: str, frames: list[Image.Image], durations: list[int], *, fold
     return output.relative_to(ROOT).as_posix()
 
 
+# ChatGPT's first nine rows are states. The remaining rows add gaze and
+# drag headings; they are not additional task events.
+DESKTOP_ACTIONS = {
+    "running-right": (1, [120] * 4),
+    "running-left": (2, [120] * 4),
+    "waving": (3, [140, 140, 140, 280]),
+    "transformation": (4, [175, 175, 175, 315]),
+    "failed": (5, [280, 280, 280, 380]),
+    "waiting": (6, [225, 225, 225, 335]),
+    "running": (7, [180, 180, 180, 280]),
+    "review": (8, [225, 225, 225, 355]),
+    "running-up": (11, [120] * 4),
+    "running-down": (12, [120] * 4),
+    "running-up-right": (13, [120] * 4),
+    "running-up-left": (14, [120] * 4),
+    "running-down-right": (15, [120] * 4),
+    "running-down-left": (16, [120] * 4),
+}
+
+
+def write_desktop_gif(path: Path, frames: list[Image.Image], delays: list[int]) -> None:
+    """Keep all timed frames, including holds that Pillow's save_all coalesces."""
+    elapsed = encoded = 0
+    with path.open("wb") as out:
+        for i, (frame, delay) in enumerate(zip(frames, delays, strict=True)):
+            indexed = transparent_gif_frame(frame)
+            if i == 0:
+                header, _ = GifImagePlugin.getheader(indexed, info={"loop": 0, "background": 255})
+                out.writelines(header)
+            # GIF has a 10 ms clock. Round boundaries so 175 ms steps don't drift.
+            elapsed += delay
+            boundary = (elapsed + 5) // 10 * 10
+            out.writelines(GifImagePlugin.getdata(
+                indexed, duration=boundary - encoded, disposal=2,
+                transparency=255, include_color_table=i > 0,
+            ))
+            encoded = boundary
+        out.write(b";")
+
+
 def build_chatgpt_previews() -> None:
-    """Use the installed WebP clock for idle and the host columns for the costume change."""
+    """Export the native desktop pack without mixing in Codex fallback artwork."""
+    source = ROOT / "chatgpt/spritesheet.webp"
     folder = ASSETS / "chatgpt"
     folder.mkdir(exist_ok=True)
-    with Image.open(ROOT / "chatgpt/spritesheet.webp") as sheet:
-        jump = [sheet.crop((c * 192, 832, (c + 1) * 192, 1040)) for c in range(4)]
-        idle, durations = [], []
+    animations = {}
+    poses = {}
+
+    def export(name, frames, rows, delays, labels=None):
+        poses[name] = frames
+        gif = folder / f"{name}.gif"
+        write_desktop_gif(gif, frames, delays)
+        animations[name] = {
+            "atlas_rows": rows,
+            "gif": gif.relative_to(ROOT).as_posix(),
+            "frames": save_frames(name, frames, labels, root=folder / "frames"),
+            "preview_ms": delays,
+        }
+
+    with Image.open(source) as sheet:
+        if sheet.size != (8 * CELL_WIDTH, 17 * CELL_HEIGHT):
+            raise ValueError("Expected the 17-row ChatGPT desktop pack")
+
+        def cells(row, count):
+            top = row * CELL_HEIGHT
+            return [sheet.crop((x * CELL_WIDTH, top, (x + 1) * CELL_WIDTH, top + CELL_HEIGHT))
+                    for x in range(count)]
+
+        # The four idle columns are identical at each WebP timestamp.
+        idle, delays = [], []
         for frame in ImageSequence.Iterator(sheet):
-            idle.append(frame.crop((0, 0, 192, 208)))
-            durations.append(frame.info["duration"])
-    save_gif("idle", idle, durations, folder=folder)
-    # GIF timing is quantized to 10 ms; preserve the 840 ms loop.
-    save_gif("transformation", jump, [180, 170, 180, 310], folder=folder)
+            idle.extend(cells(0, 1))
+            delays.append(frame.info["duration"])
+        export("idle", idle, [0], delays)
+        sheet.seek(0)
+        for name, (row, timing) in DESKTOP_ACTIONS.items():
+            export(name, cells(row, 4), [row], timing)
+        # The sweep is only for the README. On desktop, the pointer picks the angle.
+        export("look-directions", cells(9, 8) + cells(10, 8), [9, 10], [150] * 16, LOOK_LABELS)
+
+    build_desktop_sheets(folder, poses, delays)
+    manifest = {
+        "source": source.relative_to(ROOT).as_posix(),
+        "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "cell": [CELL_WIDTH, CELL_HEIGHT],
+        "animations": animations,
+    }
+    (folder / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"ChatGPT: {sum(map(len, poses.values()))} frames and {len(poses)} GIFs under {folder}")
+
+
+def build_desktop_sheets(folder: Path, poses: dict, idle_ms: list[int]) -> None:
+    """White proof sheets for the two READMEs. Never crop or realign a pose."""
+    width, margin = 1920, 64
+    accent = "#ba4c13"
+    secondary = "#776452"
+    title_font = font(56, bold=True)
+    label_font = font(32, bold=True)
+    caption_font = font(27)
+    small_font = font(23, style="mono")
+
+    def page(number, title, caption, height):
+        sheet = Image.new("RGB", (width, height), WHITE)
+        draw = ImageDraw.Draw(sheet)
+        draw.text((margin, 58), f"L U L U    /    {number:02}", fill=accent, font=small_font, anchor="lm")
+        draw.text((margin, 129), title, fill=INK, font=title_font, anchor="lm")
+        draw.text((width - margin, 132), caption, fill=secondary, font=caption_font, anchor="rm")
+        draw.line((margin, 190, width - margin, 190), RULE, 3)
+        return sheet, draw
+
+    def stamp(frame, x, y, w):
+        thumb = frame.resize((w, round(w * CELL_HEIGHT / CELL_WIDTH)), Image.Resampling.LANCZOS)
+        sheet.paste(thumb, (x - w // 2, y), thumb.getchannel("A"))
+
+    sheet, draw = page(1, "A little hello", "60 frames    /    14 poses    /    4.80 s", 1690)
+    elapsed = 0
+    for i, (pose, delay) in enumerate(zip(poses["idle"], idle_ms, strict=True)):
+        row, col = divmod(i, 10)
+        y = 210 + row * 242
+        if col == 0:
+            draw.text((margin, y + 90), f"{elapsed / 1000:.2f} s", fill=accent, font=small_font)
+            if row:
+                draw.line((margin, y - 9, width - margin, y - 9), RULE, 2)
+        x = 289 + 164 * col
+        stamp(pose, x, y, 161)
+        draw.text((x, y + 202), f"{i + 1:02}", fill=secondary, anchor="mm", font=small_font)
+        elapsed += delay
+    sheet.save(folder / "idle-frames.png")
+
+    groups = [
+        ("actions", "Little reactions", [
+            ("waving", "Hello"), ("transformation", "Lumei"),
+            ("running", "At work"), ("waiting", "Waiting"),
+            ("review", "Review"), ("failed", "Oops!"),
+        ]),
+        ("runs", "Eight ways to run", [
+            ("running-up", "Up"), ("running-down", "Down"),
+            ("running-left", "Left"), ("running-right", "Right"),
+            ("running-up-left", "Up left"), ("running-up-right", "Up right"),
+            ("running-down-left", "Down left"), ("running-down-right", "Down right"),
+        ]),
+    ]
+    for number, (slug, title, clips) in enumerate(groups, 2):
+        sheet, draw = page(number, title, f"{len(clips)} sequences    /    4 frames each",
+                           226 + 326 * (len(clips) // 2))
+        for index, (name, label) in enumerate(clips):
+            row, col = divmod(index, 2)
+            left, top = margin + 934 * col, 238 + 326 * row
+            draw.text((left, top), label, fill=INK, font=label_font, anchor="lm")
+            duration = sum(DESKTOP_ACTIONS[name][1]) / 1000
+            draw.text((left + 858, top), f"{duration:.2f} s", fill=accent, font=small_font, anchor="rm")
+            for i, pose in enumerate(poses[name]):
+                stamp(pose, left + 107 + i * 214, top + 36, 192)
+            if row:
+                draw.line((left, top - 51, left + 858, top - 51), RULE, 2)
+        sheet.save(folder / f"{slug}.png")
+
+    sheet, draw = page(4, "Following your cursor", "Clockwise from above    /    22.5° steps", 822)
+    for i, pose in enumerate(poses["look-directions"]):
+        row, col = divmod(i, 8)
+        x, y = margin + 112 + 224 * col, 222 + 296 * row
+        stamp(pose, x, y, 192)
+        draw.text((x, y + 238), f"{i * 22.5:g}°", fill=secondary, font=small_font, anchor="mm")
+    sheet.save(folder / "gaze.png")
 
 
 def transparent_gif_frame(frame: Image.Image, *, alpha_threshold: int = 64) -> Image.Image:
@@ -854,7 +1006,7 @@ def main() -> None:
     build_white_atlas_gallery()
     build_white_look_gallery(look_frames)
     build_chatgpt_previews()
-    print(f"Wrote {sum(len(frames) for frames in groups.values())} frames and {len(groups)} GIFs under {ASSETS}")
+    print(f"Codex: {sum(len(frames) for frames in groups.values())} frames and {len(groups)} GIFs under {ASSETS}")
 
 
 if __name__ == "__main__":

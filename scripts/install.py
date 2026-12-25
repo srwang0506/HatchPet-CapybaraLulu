@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install Capybara Lulu as a local Codex custom pet."""
+"""Install Capybara Lulu locally for ChatGPT desktop or Codex."""
 
 from __future__ import annotations
 
@@ -46,13 +46,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codex-home", type=Path, default=Path.home() / ".codex")
     parser.add_argument("--no-select", action="store_true", help="install without changing the selected pet")
-    parser.add_argument("--chatgpt", action="store_true", help="install the 17-row ChatGPT desktop pack instead of the 11-row Codex pack")
+    packs = parser.add_mutually_exclusive_group()
+    packs.add_argument("--chatgpt", dest="pack", action="store_const", const="chatgpt",
+                       help="install the native 17-row ChatGPT desktop pack (default)")
+    packs.add_argument("--codex", dest="pack", action="store_const", const="pet",
+                       help="install the 11-row Codex compatibility pack")
+    parser.set_defaults(pack="chatgpt")
     args = parser.parse_args()
 
     codex_home = args.codex_home.expanduser().resolve()
     destination = codex_home / "pets" / PET_ID
-    source = ROOT / ("chatgpt" if args.chatgpt else "pet")
-    protocol = 3 if args.chatgpt else 2
+    source = ROOT / args.pack
+    protocol = 3 if args.pack == "chatgpt" else 2
     manifest = json.loads((source / "pet.json").read_text(encoding="utf-8"))
     if (manifest.get("id") != PET_ID or manifest.get("spriteVersionNumber") != protocol
             or manifest.get("spritesheetPath") != "spritesheet.webp"):
@@ -75,8 +80,9 @@ def main() -> None:
     if not args.no_select:
         update_selected_pet(codex_home / "config.toml")
 
-    print(f"Installed 水豚噜噜 to {destination}")
-    print("Fully quit and reopen the ChatGPT desktop app, then open Settings > Pets and select 水豚噜噜 if needed.")
+    client = "ChatGPT" if args.pack == "chatgpt" else "Codex"
+    print(f"Installed 水豚噜噜 for {client} to {destination}")
+    print(f"Fully quit and reopen {client}, then select 水豚噜噜 in the pet settings if needed.")
 
 
 if __name__ == "__main__":

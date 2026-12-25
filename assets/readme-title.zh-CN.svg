@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="180" viewBox="0 0 1200 180" role="img" aria-labelledby="title description">
+  <title id="title">HatchPet: Capybara Lulu</title>
+  <desc id="description">住在 ChatGPT 桌面上的水豚噜噜，陪你一起工作，也一起发呆。</desc>
+  <rect width="1200" height="180" rx="32" fill="#fffaf2"/>
+  <circle cx="54" cy="54" r="8" fill="#f36a10"/>
+  <circle cx="80" cy="54" r="8" fill="#7d9b2e"/>
+  <circle cx="1146" cy="126" r="8" fill="#f36a10"/>
+  <circle cx="1120" cy="126" r="8" fill="#7d9b2e"/>
+  <text x="600" y="42" text-anchor="middle" fill="#577625" font-family="Avenir Next, Trebuchet MS, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" letter-spacing="5">CHATGPT  ·  DESKTOP PET</text>
+  <text x="600" y="105" text-anchor="middle" font-family="Avenir Next, Trebuchet MS, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="54" font-weight="700">
+    <tspan fill="#4c2a16">HatchPet: </tspan><tspan fill="#f36a10" font-weight="800">Capybara Lulu</tspan>
+  </text>
+  <text x="600" y="150" text-anchor="middle" fill="#795647" font-family="Avenir Next, Trebuchet MS, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="500">住在 ChatGPT 桌面上的水豚噜噜，陪你一起工作，也一起发呆。</text>
+</svg>
