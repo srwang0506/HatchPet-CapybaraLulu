@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import shutil
 from collections import OrderedDict
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from PIL import GifImagePlugin, Image, ImageDraw, ImageFont, ImageSequence
 
@@ -293,7 +295,44 @@ def build_chatgpt_previews() -> None:
         "animations": animations,
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    build_motion_room(animations)
+    write_download("ChatGPT-Lulu.zip", {
+        f"capybara-lulu/{file}": ROOT / "chatgpt" / file
+        for file in ("pet.json", "spritesheet.webp")
+    })
     print(f"ChatGPT: {sum(map(len, poses.values()))} frames and {len(poses)} GIFs under {folder}")
+
+
+def build_motion_room(animations: dict) -> None:
+    """Make an offline file. Embed each unique PNG once, including transparent edges."""
+    files = ROOT / "preview"
+    indices = {}
+    clips = {}
+    for name, clip in animations.items():
+        frames = []
+        for path in clip["frames"]:
+            data = (ROOT / path).read_bytes()
+            frames.append(indices.setdefault(data, len(indices)))
+        clips[name] = {"frames": frames, "ms": clip["preview_ms"]}
+    images = ["data:image/png;base64," + base64.b64encode(data).decode("ascii")
+              for data in indices]
+    html = (files / "room.html").read_text(encoding="utf-8")
+    html = html.replace("/* STYLES */", (files / "room.css").read_text(encoding="utf-8"))
+    html = html.replace("/* SCRIPT */", (files / "room.js").read_text(encoding="utf-8"))
+    html = html.replace("/* DATA */", f"const clips = {json.dumps(clips)};\nconst images = {json.dumps(images)};")
+    (ROOT / "Lulu.html").write_text(html, encoding="utf-8")
+    # Publish only the archive, not a second multi-megabyte copy of the HTML.
+    write_download("Lulu.zip", {"Lulu.html": ROOT / "Lulu.html"})
+
+
+def write_download(filename: str, members: dict[str, Path]) -> None:
+    """Stable filenames, permissions and timestamps for both README downloads."""
+    with ZipFile(ASSETS / filename, "w") as archive:
+        for name, path in {**members, "LICENSE": ROOT / "LICENSE", "NOTICE": ROOT / "NOTICE"}.items():
+            info = ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED)
 
 
 def build_desktop_sheets(folder: Path, poses: dict, idle_ms: list[int]) -> None:

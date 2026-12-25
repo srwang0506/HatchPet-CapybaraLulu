@@ -1,4 +1,5 @@
 """Checks for the local ChatGPT pack, separate from the Codex atlas contract."""
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -7,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 from PIL import Image, ImageSequence
 
@@ -93,6 +95,37 @@ class ChatGPTPackTests(unittest.TestCase):
                 self.assertIn(stats, readme)
                 values = re.findall(r">(\d+)</text>", (ROOT / stats).read_text(encoding="utf-8"))
                 self.assertEqual(values, ["60", "9", "8", "16"])
+
+    def test_gallery_downloads(self):
+        assets = ROOT / "assets"
+        with ZipFile(assets / "ChatGPT-Lulu.zip") as pack:
+            self.assertCountEqual(pack.namelist(), [
+                "capybara-lulu/pet.json", "capybara-lulu/spritesheet.webp", "LICENSE", "NOTICE",
+            ])
+            for file in ("pet.json", "spritesheet.webp"):
+                self.assertEqual(pack.read(f"capybara-lulu/{file}"), (PACK / file).read_bytes())
+
+        with ZipFile(assets / "Lulu.zip") as preview:
+            self.assertCountEqual(preview.namelist(), ["Lulu.html", "LICENSE", "NOTICE"])
+            html = preview.read("Lulu.html").decode("utf-8")
+        for file in ("room.js", "room.css"):
+            self.assertIn((ROOT / "preview" / file).read_text(encoding="utf-8"), html)
+        self.assertNotRegex(html, r'(?:src|href)="https?://')
+        clips = json.loads(html.split("const clips = ", 1)[1].split(";\n", 1)[0])
+        urls = json.loads(html.split("const images = ", 1)[1].split(";</script>", 1)[0])
+        pngs = [base64.b64decode(url.removeprefix("data:image/png;base64,"), validate=True)
+                for url in urls]
+        manifest = json.loads((assets / "chatgpt/manifest.json").read_text(encoding="utf-8"))
+        self.assertSetEqual(set(clips), set(manifest["animations"]))
+        for key, clip in manifest["animations"].items():
+            self.assertEqual(clips[key]["ms"], clip["preview_ms"])
+            self.assertEqual(len(clips[key]["frames"]), len(clip["frames"]))
+            for i, filename in zip(clips[key]["frames"], clip["frames"]):
+                self.assertEqual(pngs[i], (ROOT / filename).read_bytes(), filename)
+        for lang in ("", ".zh-CN"):
+            readme = (ROOT / f"README{lang}.md").read_text(encoding="utf-8")
+            for filename in ("Lulu.zip", "ChatGPT-Lulu.zip"):
+                self.assertIn(f"/raw/refs/heads/main/assets/{filename}", readme)
 
     def test_switch_and_backup(self):
         with tempfile.TemporaryDirectory() as tmp:

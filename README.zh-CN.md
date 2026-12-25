@@ -8,8 +8,14 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong>
-  ·
-  <a href="#install">安装</a> · <a href="#motions">图鉴</a> · <a href="#frames">逐帧</a>
+  <br>
+  <a href="#room">试玩</a> · <a href="#install">安装</a> · <a href="#motions">图鉴</a> · <a href="#frames">逐帧</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip"><img src="assets/try.zh-CN.svg" alt="下载离线噜噜放映室 · 2.6 MB" width="47%"></a>
+  &nbsp;
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/ChatGPT-Lulu.zip"><img src="assets/install.zh-CN.svg" alt="下载 ChatGPT 原生本机包 · 2.8 MB" width="47%"></a>
 </p>
 
 <p align="center">
@@ -27,15 +33,35 @@
 
 头顶一颗橘子，怀里一台小电脑。你停下来时，噜噜会眨眨眼、歪歪头，悄悄举起一只爪子跟你打招呼。等 Codex 开始干活，噜噜也跟着开工。
 
-> [!TIP]
-> **ChatGPT 原生本机版** · 在项目目录运行 `python3 scripts/install.py`，完全退出再打开 ChatGPT。如果没有自动出现，到 **设置 → Pets（宠物）** 选择 **水豚噜噜**。[查看安装选项](#install)
-
 | 你做什么 | 噜噜的反应 |
 | :--- | :--- |
 | 放着不动，或刚刚唤醒 | 待机时会慢慢挥一只爪子，刚睡醒还有单独的招呼。 |
 | 鼠标悬停、拖动 | 悬停时跳起来换上噜妹的粉裙子，落地换回橘色短裤。拖动时朝着移动的方向跑。 |
 | 在附近移动鼠标 | 目光跟着指针在 16 个方向之间切换，回到中间就放松下来。 |
 | 让 Codex 开始工作 | 抱起电脑、等你确认、提醒查看结果，遇到问题还会捂住脸。 |
+
+<a id="room"></a>
+
+## 🎞️ 噜噜放映室
+
+想知道挥手时爪子是怎么慢慢抬起来的？[下载放映室](https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip)，解压后双击 **Lulu.html**。所有原帧都在这个网页里，不用登录或安装软件，断网也能看。
+
+<p align="center">
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/room.zh-CN.compact.png">
+      <img src="assets/room.zh-CN.png" alt="放映室截图：暂停在第 3 帧，看噜妹换上粉裙子。点击下载离线放映室。" width="100%">
+    </picture>
+  </a>
+</p>
+
+**三个值得试的小细节**
+
+1. **慢慢挥手。** 选「日常待机」→「抬爪」，再用 ¼ 倍速播放。第 29 帧可以看到噜噜张开嘴，另一只爪子还垂在身边。
+2. **定格噜妹。** 轻点画面切到变身，选「噜妹」停在第 3 帧。切到棋盘格看透明边缘，点 **PNG** 就能保存这张原图。
+3. **跟你跑。** 在画面里拖动试试八个跑向；选择方向盘中间的 ◎，再移动指针或轻点不同位置，看噜噜怎么转头。
+
+放映室只预览动作，不读取 ChatGPT 的任务。桌宠的实际触发方式见[动作图鉴](#motions)。
 
 <a id="motions"></a>
 
@@ -189,7 +215,25 @@
 
 ## 🐾 安装到 ChatGPT 桌面端
 
-默认安装 [ChatGPT 原生本机版](chatgpt/)。只需 Python 3，无需安装 Pillow、独立播放器或客户端补丁。可以[下载 ZIP](https://github.com/srwang0506/HatchPet-CapybaraLulu/archive/refs/heads/main.zip) 解压后直接运行最后一行，或在终端执行：
+默认是 [ChatGPT 原生本机版](chatgpt/)，无需独立播放器或客户端补丁。两种方法任选一种。
+
+### 🍊 第一次安装 · 不用命令行
+
+1. [下载 ChatGPT-Lulu.zip](https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/ChatGPT-Lulu.zip) 并解压，找到 **capybara-lulu** 文件夹。
+2. 将整个文件夹放进 `~/.codex/pets/`。Mac 在访达按 `⇧⌘G` 输入路径；Windows 在文件资源管理器打开 `%USERPROFILE%\.codex\pets`。没有 `pets` 文件夹就新建一个。
+3. 完全退出再打开 ChatGPT，在 **设置 → Pets（宠物）** 中选择 **水豚噜噜**。支持 `/pet` 的客户端也可以用它唤醒或收起桌宠。
+
+已有同名文件夹？建议使用下面的脚本，它会先备份。如果手动更换，请先自行备份。正确的文件位置是：
+
+```text
+~/.codex/pets/capybara-lulu/
+├── pet.json
+└── spritesheet.webp
+```
+
+### 🧰 更新或切换 · 自动备份
+
+使用 Python 3。可[下载完整项目](https://github.com/srwang0506/HatchPet-CapybaraLulu/archive/refs/heads/main.zip) 后在解压目录执行最后一行，或在终端使用 Git：
 
 ```bash
 git clone https://github.com/srwang0506/HatchPet-CapybaraLulu.git
@@ -197,7 +241,7 @@ cd HatchPet-CapybaraLulu
 python3 scripts/install.py
 ```
 
-完全退出再打开 ChatGPT，在 **设置 → Pets（宠物）** 中选择 **水豚噜噜**。如果只想把噜噜叫出来或收起来，在支持的客户端使用 `/pet`。
+安装完成后，完全退出并重新打开 ChatGPT。
 
 | 安装方式 | 在项目根目录运行 |
 | :--- | :--- |
@@ -265,7 +309,7 @@ cp assets/spritesheet-static.webp ~/.codex/pets/capybara-lulu/spritesheet.webp
 
 ## 🧪 构建与验证
 
-只在修改项目时需要。使用 Python 3.12，从两个安装包分别重建预览，再检查本机图集、GIF 时长、透明轮廓、双语引用和安装切换。
+只在修改项目时需要。使用 Python 3.12，从两个安装包分别重建预览，再检查本机图集、GIF 时长、透明轮廓、双语引用和安装切换。还会生成根目录的 `Lulu.html` 和两个下载包。
 
 ```bash
 python3 -m pip install -r requirements.txt

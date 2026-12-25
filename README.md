@@ -8,8 +8,14 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
-  ·
-  <a href="#install">Install</a> · <a href="#motions">Motions</a> · <a href="#frames">Frames</a>
+  <br>
+  <a href="#room">Try</a> · <a href="#install">Install</a> · <a href="#motions">Motions</a> · <a href="#frames">Frames</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip"><img src="assets/try.svg" alt="Try Lulu offline · 2.6 MB" width="47%"></a>
+  &nbsp;
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/ChatGPT-Lulu.zip"><img src="assets/install.svg" alt="Download the ChatGPT pet · 2.8 MB" width="47%"></a>
 </p>
 
 <p align="center">
@@ -27,15 +33,35 @@
 
 Lulu has a tangerine on her head and a laptop just her size. Leave her alone for a moment and she’ll blink, tilt her head and give you a little one-paw wave. When Codex gets to work, so does she.
 
-> [!TIP]
-> **ChatGPT desktop** · From the project folder, run `python3 scripts/install.py`, then fully quit and reopen ChatGPT. If needed, choose **水豚噜噜** in **Settings → Pets**. [Installation options](#install)
-
 | What you do | What Lulu does |
 | :--- | :--- |
 | Leave her be or wake her up | A slow wave during idle, a separate greeting on wake. |
 | Hover, then drag | She hops into Lumei’s pink dress, lands in orange shorts, then runs in the direction you drag. |
 | Move the pointer nearby | Her gaze follows you in 16 directions, then relaxes back to center. |
 | Start a Codex task | Watch for the laptop, a request for input, a result to review or an “oops” face. |
+
+<a id="room"></a>
+
+## 🎞️ Lulu’s motion room
+
+Curious how that little wave starts? [Download the motion room](https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip), unzip it and double-click **Lulu.html**. Every frame is inside the file. It works offline without an account or installation.
+
+<p align="center">
+  <a href="https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/Lulu.zip">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/room.en.compact.png">
+      <img src="assets/room.en.png" alt="The offline viewer paused on frame 29 of the wave. Select to download." width="100%">
+    </picture>
+  </a>
+</p>
+
+**Three details to try**
+
+1. **Catch the wave.** Choose **Idle → Lift** and play at ¼ speed. On frame 29 Lulu smiles, with the other paw still resting at her side.
+2. **Freeze the costume change.** Tap the scene, then choose **Lumei** to pause on frame 3. Switch to the checkerboard to inspect the edges. **PNG** saves the original transparent frame.
+3. **Lead the way.** Drag across the scene to try eight runs. Select ◎ at the center of the compass, then point or tap around Lulu to guide her gaze.
+
+The viewer is a preview, not a connection to your ChatGPT tasks. See the [motion library](#motions) for desktop triggers.
 
 <a id="motions"></a>
 
@@ -189,7 +215,25 @@ All four sheets come from the [installed ChatGPT atlas](chatgpt/spritesheet.webp
 
 ## 🐾 Install on ChatGPT desktop
 
-The [native ChatGPT pack](chatgpt/) is the default. All you need is Python 3. No Pillow, standalone player or client patch is required. [Download the ZIP](https://github.com/srwang0506/HatchPet-CapybaraLulu/archive/refs/heads/main.zip), extract it and run the last line inside the folder, or use Git:
+The [native ChatGPT pack](chatgpt/) is the default. Choose **one** method. No standalone player or client patch is needed.
+
+### 🍊 First install · No terminal
+
+1. [Download ChatGPT-Lulu.zip](https://github.com/srwang0506/HatchPet-CapybaraLulu/raw/refs/heads/main/assets/ChatGPT-Lulu.zip) and extract the **capybara-lulu** folder.
+2. Put the whole folder in `~/.codex/pets/`. On Mac, press `⇧⌘G` in Finder to enter the path. On Windows, open `%USERPROFILE%\.codex\pets` in Explorer. Create `pets` if needed.
+3. Fully quit and reopen ChatGPT, then select **水豚噜噜** under **Settings → Pets**. On clients with `/pet`, you can also wake Lulu or tuck her away from chat.
+
+Already have a folder with that name? Use the script below for automatic backups, or back it up first if replacing by hand. The files should end up here:
+
+```text
+~/.codex/pets/capybara-lulu/
+├── pet.json
+└── spritesheet.webp
+```
+
+### 🧰 Update or switch · Automatic backup
+
+Use Python 3. [Download the full project](https://github.com/srwang0506/HatchPet-CapybaraLulu/archive/refs/heads/main.zip), extract it and run the last line from the project folder, or use Git:
 
 ```bash
 git clone https://github.com/srwang0506/HatchPet-CapybaraLulu.git
@@ -197,7 +241,7 @@ cd HatchPet-CapybaraLulu
 python3 scripts/install.py
 ```
 
-Fully quit and reopen ChatGPT. Select **水豚噜噜** in **Settings → Pets** if needed. On clients with `/pet` you can wake Lulu or tuck her away from a chat.
+Fully quit and reopen ChatGPT after installing.
 
 | Installation | Run from the project root |
 | :--- | :--- |
@@ -265,7 +309,7 @@ The optional [hatch-pet workflow](hatch-pet/) is for creating and testing Codex 
 
 ## 🧪 Build &amp; verify
 
-For contributors only. Use Python 3.12 to rebuild both galleries and test the native atlas, GIF timing and masks, README references and installer switching.
+For contributors only. Use Python 3.12 to rebuild both galleries and test the native atlas, GIF timing and masks, README references and installer switching. The build also writes `Lulu.html` at the project root and rebuilds both ZIPs.
 
 ```bash
 python3 -m pip install -r requirements.txt

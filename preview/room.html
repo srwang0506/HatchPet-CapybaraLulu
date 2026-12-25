@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capybara Lulu · Motion room</title>
+  <link rel="icon" href="data:,">
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="logo" width="48" height="52" alt="">
+      <div><b>Capybara Lulu</b><small data-i="studio">Motion room</small></div>
+    </div>
+    <button id="lang">简体中文</button>
+  </header>
+  <noscript>Enable JavaScript to use this local viewer. 请在浏览器中启用 JavaScript。</noscript>
+  <main>
+    <section class="screen">
+      <div id="scene" data-bg="cream">
+        <div class="caption">
+          <span id="category"></span>
+          <h1 id="title"></h1>
+          <p id="description"></p>
+        </div>
+        <div class="swatches">
+          <button data-theme="cream" aria-pressed="true"></button>
+          <button data-theme="dark" aria-pressed="false"></button>
+          <button data-theme="grid" aria-pressed="false"></button>
+        </div>
+        <div id="stage">
+          <div id="actor"><img id="lulu" draggable="false" alt="Lulu"></div>
+        </div>
+        <span id="hint"></span>
+      </div>
+      <div class="transport">
+        <div class="line">
+          <strong id="frame"></strong>
+          <span id="time"></span>
+        </div>
+        <input id="scrub" type="range" min="1" step="1" max="60" value="1">
+        <div class="buttons">
+          <button id="prev"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zM19 4 8 12l11 8z"/></svg></button>
+          <button id="play"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+          <button id="next"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 4l11 8-11 8z"/></svg></button>
+          <div class="speed">
+            <button data-rate="0.25">¼×</button><button data-rate="0.5">½×</button><button data-rate="1" aria-pressed="true">1×</button>
+          </div>
+          <button id="save"><svg viewBox="0 0 24 24"><path d="M11 3h2v10l4-4 1.5 1.5L12 17l-6.5-6.5L7 9l4 4zM4 16h2v3h12v-3h2v5H4z"/></svg> PNG</button>
+        </div>
+        <div id="marks"></div>
+      </div>
+    </section>
+    <aside>
+      <h2 data-i="library">Motion library</h2>
+      <div id="clips"></div>
+      <h2 data-i="compass">Run &amp; look</h2>
+      <div id="compass"></div>
+    </aside>
+  </main>
+  <footer><span data-i="preview"></span><span data-i="keys"></span></footer>
+  <script>/* DATA */</script>
+  <script>/* SCRIPT */</script>
+</body>
+</html>

@@ -29,6 +29,12 @@ The installer defaults to `chatgpt/`. Preserve the four identical idle columns a
 
 Run `python3 scripts/build_gallery.py` and commit the matching `assets/chatgpt/` files. The manifest includes the source checksum. Both README files should point to these previews and the corresponding localized statistics, not the compatibility galleries.
 
+### Offline motion room and lightweight downloads
+
+Edit the template, styles and interaction code in `preview/`, then rebuild the galleries. The generated `Lulu.html` is for local testing; only commit its archive, `assets/Lulu.zip`. Open the extracted file without the repository and check playback, scrubbing, PNG export, gaze and dragging. No server, network requests, or companion app should be needed.
+
+The separate `assets/ChatGPT-Lulu.zip` contains the native pair under `capybara-lulu/`. Both downloads include LICENSE and NOTICE. The gallery tests inspect the committed archives before CI rebuilds them. If the UI changes, refresh the English and Chinese desktop and compact screenshots in `assets/room.*.png`.
+
 <a id="codex-validation"></a>
 
 ## Codex compatibility checks
