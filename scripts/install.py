@@ -10,7 +10,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "pet"
 PET_ID = "capybara-lulu"
 
 
@@ -47,18 +46,22 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codex-home", type=Path, default=Path.home() / ".codex")
     parser.add_argument("--no-select", action="store_true", help="install without changing the selected pet")
+    parser.add_argument("--chatgpt", action="store_true", help="install the 17-row ChatGPT desktop pack instead of the 11-row Codex pack")
     args = parser.parse_args()
 
     codex_home = args.codex_home.expanduser().resolve()
     destination = codex_home / "pets" / PET_ID
-    manifest = json.loads((SOURCE / "pet.json").read_text(encoding="utf-8"))
-    if manifest.get("id") != PET_ID or manifest.get("spriteVersionNumber") != 2:
-        raise SystemExit("pet/pet.json does not match the expected Capybara Lulu v2 contract")
-    if not (SOURCE / "spritesheet.webp").is_file():
-        raise SystemExit("pet/spritesheet.webp is missing")
+    source = ROOT / ("chatgpt" if args.chatgpt else "pet")
+    protocol = 3 if args.chatgpt else 2
+    manifest = json.loads((source / "pet.json").read_text(encoding="utf-8"))
+    if (manifest.get("id") != PET_ID or manifest.get("spriteVersionNumber") != protocol
+            or manifest.get("spritesheetPath") != "spritesheet.webp"):
+        raise SystemExit(f"{source.name}/pet.json does not match the expected Capybara Lulu v{protocol} contract")
+    if not (source / "spritesheet.webp").is_file():
+        raise SystemExit(f"{source.name}/spritesheet.webp is missing")
 
     if destination.exists():
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         backup = codex_home / "backups" / PET_ID / stamp
         backup.parent.mkdir(parents=True, exist_ok=True)
         shutil.copytree(destination, backup)
@@ -66,8 +69,8 @@ def main() -> None:
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(SOURCE / "pet.json", destination / "pet.json")
-    shutil.copy2(SOURCE / "spritesheet.webp", destination / "spritesheet.webp")
+    shutil.copyfile(source / "spritesheet.webp", destination / "spritesheet.webp")
+    shutil.copyfile(source / "pet.json", destination / "pet.json")
 
     if not args.no_select:
         update_selected_pet(codex_home / "config.toml")

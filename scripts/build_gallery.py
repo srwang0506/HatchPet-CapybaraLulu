@@ -8,7 +8,7 @@ import shutil
 from collections import OrderedDict
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageSequence
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
@@ -186,10 +186,10 @@ def save_frames(
     return outputs
 
 
-def save_gif(name: str, frames: list[Image.Image], durations: list[int]) -> str:
+def save_gif(name: str, frames: list[Image.Image], durations: list[int], *, folder: Path = GIF_ROOT) -> str:
     if len(frames) != len(durations):
         raise ValueError(f"{name}: {len(frames)} frames but {len(durations)} durations")
-    output = GIF_ROOT / f"{name}.gif"
+    output = folder / f"{name}.gif"
     preview_frames = [transparent_gif_frame(frame) for frame in frames]
     preview_frames[0].save(
         output,
@@ -202,6 +202,21 @@ def save_gif(name: str, frames: list[Image.Image], durations: list[int]) -> str:
         optimize=False,
     )
     return output.relative_to(ROOT).as_posix()
+
+
+def build_chatgpt_previews() -> None:
+    """Use the installed WebP clock for idle and the host columns for the costume change."""
+    folder = ASSETS / "chatgpt"
+    folder.mkdir(exist_ok=True)
+    with Image.open(ROOT / "chatgpt/spritesheet.webp") as sheet:
+        jump = [sheet.crop((c * 192, 832, (c + 1) * 192, 1040)) for c in range(4)]
+        idle, durations = [], []
+        for frame in ImageSequence.Iterator(sheet):
+            idle.append(frame.crop((0, 0, 192, 208)))
+            durations.append(frame.info["duration"])
+    save_gif("idle", idle, durations, folder=folder)
+    # GIF timing is quantized to 10 ms; preserve the 840 ms loop.
+    save_gif("transformation", jump, [180, 170, 180, 310], folder=folder)
 
 
 def transparent_gif_frame(frame: Image.Image, *, alpha_threshold: int = 64) -> Image.Image:
@@ -838,6 +853,7 @@ def main() -> None:
     )
     build_white_atlas_gallery()
     build_white_look_gallery(look_frames)
+    build_chatgpt_previews()
     print(f"Wrote {sum(len(frames) for frames in groups.values())} frames and {len(groups)} GIFs under {ASSETS}")
 
 

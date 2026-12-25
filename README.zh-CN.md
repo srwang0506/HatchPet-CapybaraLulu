@@ -25,7 +25,21 @@
 Capybara Lulu 是为 ChatGPT 桌面端 Codex 体验制作的自定义桌宠。没有任务时，噜噜会呼吸、眨眼、张嘴并用一只小手自然挥动；拖动时会左右跑；鼠标移动时会转头注视；Codex 工作、等待输入、完成任务或出错时，也都有独立反应。
 
 > [!TIP]
-> **想马上见到噜噜？** 运行 `python3 scripts/install.py`，重启 ChatGPT 桌面端，然后在 **设置 → Pets** 中选择 **水豚噜噜**。
+> **ChatGPT 桌面端：** 在仓库根目录运行 `python3 scripts/install.py --chatgpt`，然后完全退出并重新打开 ChatGPT。安装原来的 11 行 Codex 版则运行 `python3 scripts/install.py`。
+
+### 🍊 ChatGPT · 原生本机版
+
+<p align="center">
+  <img src="assets/chatgpt/idle.gif" alt="噜噜眨眼、歪头，单手挥爪" width="136">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/chatgpt/transformation.gif" alt="噜噜跳起变身粉裙噜妹，再换回橙色短裤" width="136">
+</p>
+
+[本机安装包](chatgpt/)采用原生 17 行格式。待机每轮 4.8 秒，**60 个时间帧，14 个不同姿势**。噜噜用一只爪子经过八个位置抬手、轻挥，再沿原路放下。四格变身、八向跑动和 16 向注视都独立于待机循环。
+
+请配套使用本机文件。实测上传到账号后，下载回来的只有单张 PNG，无法保留 WebP 的动态待机。本机版无需独立播放器，也不用修改客户端。两个包共用同一个 ID，切换时会自动备份并替换原包。若客户端不支持 17 行格式，运行下面的原版安装命令即可切回。
+
+### 🌿 Codex · 原版动作库
 
 实际安装的 `pet/spritesheet.webp` 是一张带时间轴的 8 × 11 动态图集。每个原生状态都有 20 个同步时间相位，共享时钟仍为 1.60 秒；左右跑会在其中完成两轮各 0.80 秒的完整步态，因此跑动更利落，却不会连带加快静止、挥手或玩电脑。15 个具名视觉动作片段被分配到 9 个真实 Codex 触发状态中；仓库同时保留静态图集，供质量检查、二次编辑和减少动态效果时使用。
 
@@ -292,6 +306,8 @@ rsync -a hatch-pet/ ~/.codex/skills/hatch-pet/
 
 ## ♿ 减少动态效果
 
+下面的静态图集只适用于 11 行 Codex 版。如果已安装 17 行本机版，请先运行 `python3 scripts/install.py` 切回。
+
 官方宠物会尊重操作系统的“减少动态效果”设置。本项目的同步状态运行图集使用动态 WebP 自身的图像时钟，在 JavaScript 精灵定时器被减少时仍可能继续播放。如果持续的图像时间轴动画不适合你的使用场景，可将已安装运行图集替换为静态质量检查图集：
 
 ```bash
@@ -356,7 +372,7 @@ python hatch-pet/scripts/measure_motion_phase_continuity.py \
 python -m unittest discover -s hatch-pet/tests -v
 ```
 
-验收目标：
+测试还会检查 ChatGPT 本机版的 60 帧时序、待机列同步和安装备份。原版 Codex 包的验收目标如下：
 
 - 静态与动态运行图集均为 1536 × 2288 RGBA；
 - `spriteVersionNumber` 必须保持为 `2`；
@@ -375,6 +391,7 @@ capybara-lulu/
 ├── assets/                 # teaser、头像、GIF、267 张透明 PNG 与质量检查图
 ├── hatch-pet/              # 创作 Skill、确定性脚本、参考规范与测试
 ├── pet/                    # 可直接安装的 Codex 宠物包
+├── chatgpt/                # ChatGPT 原生本机安装包
 ├── scripts/                # 安装器与素材画廊生成器
 ├── AGENTS.md               # Codex 贡献约束
 ├── CLAUDE.md               # Claude Code 项目上下文

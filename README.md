@@ -23,7 +23,21 @@
 Capybara Lulu is a custom pet pack for the ChatGPT desktop app's Codex experience. Lulu breathes, blinks, opens her mouth, and waves with one paw while idle; runs when dragged; follows the pointer; and reacts when Codex is working, waiting for input, ready for review, or blocked.
 
 > [!TIP]
-> **Ready to meet Lulu?** Run `python3 scripts/install.py`, restart the ChatGPT desktop app, then choose **水豚噜噜** in **Settings → Pets**.
+> **ChatGPT desktop:** Run `python3 scripts/install.py --chatgpt` from the project root, then fully quit and reopen ChatGPT. For the original 11-row Codex pack, run `python3 scripts/install.py` instead.
+
+### 🍊 ChatGPT · Local desktop pack
+
+<p align="center">
+  <img src="assets/chatgpt/idle.gif" alt="Lulu blinks, tilts her head and waves with one paw" width="136">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/chatgpt/transformation.gif" alt="Lulu jumps into a pink dress and returns to orange shorts" width="136">
+</p>
+
+The [local pack](chatgpt/) uses the native 17-row format. The 4.8-second idle loop has **60 timed frames and 14 distinct poses**. One paw moves through eight positions, then settles back at Lulu’s side. The four-frame costume change, eight running directions and 16 gaze directions stay independent of that loop.
+
+Use the local files together. In our upload test, the account service returned a single PNG and lost the WebP animation. No standalone player or client patch is needed. Both packages share an ID; installing one backs up and replaces the other. If your client cannot load 17 rows, rerun the original command below.
+
+### 🌿 Codex · Original motion library
 
 The shipped `pet/spritesheet.webp` is an animated 8 × 11 atlas with 20 synchronized image-time phases per native state. The shared clock remains 1.60 seconds, while each directional run fits two complete 0.80-second gait cycles into that timeline so Lulu travels briskly without speeding up idle, waving, or computer work. Fifteen named visual motions are distributed across the nine real Codex triggers; the static atlas remains available for QA, editing, and reduced-motion fallback.
 
@@ -283,6 +297,8 @@ Restart Codex or reload skills, then invoke `$hatch-pet` when creating or repair
 
 ## ♿ Reduced motion
 
+The replacement below is for the 11-row Codex pack only. Run `python3 scripts/install.py` first if you installed the 17-row pack.
+
 Official pets respect the operating system reduced-motion preference. This project's smooth state runtime uses the animated WebP image clock, which can continue even when JavaScript sprite timers are reduced. If continuous image-time motion is not appropriate, replace the installed runtime with the static QA atlas:
 
 ```bash
@@ -347,7 +363,7 @@ python hatch-pet/scripts/measure_motion_phase_continuity.py \
 python -m unittest discover -s hatch-pet/tests -v
 ```
 
-Acceptance targets:
+The tests also verify the ChatGPT pack’s 60-frame clock, synchronized idle columns and installer backups. Acceptance targets for the original Codex pack:
 
 - static and runtime atlases are exactly 1536 × 2288 RGBA;
 - `spriteVersionNumber` remains `2`;
@@ -366,6 +382,7 @@ capybara-lulu/
 ├── assets/                 # teaser, avatar, GIFs, 267 transparent PNGs, QA sheets
 ├── hatch-pet/              # authoring skill, deterministic tools, references, tests
 ├── pet/                    # install-ready Codex package
+├── chatgpt/                # native local ChatGPT desktop package
 ├── scripts/                # installer and gallery builder
 ├── AGENTS.md               # Codex contributor constraints
 ├── CLAUDE.md               # Claude Code project context
